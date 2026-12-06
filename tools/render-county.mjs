@@ -190,7 +190,7 @@ export function renderCountyPage(facts, editorial, ctx = {}) {
   const description =
     `${num(ind.population)} people across ${num(facts.tracts.count)} census tracts. ` +
     `Median household income, age, tenure and commute for ${headline}, from the ${facts.acsYear} ` +
-    `American Community Survey — mapped, not tabulated.`;
+    `American Community Survey, mapped by census tract.`;
 
   const growth = ind.populationPrev ? ind.population / ind.populationPrev - 1 : null;
   const ownership = ind.tenureTotal ? ind.ownerOccupied / ind.tenureTotal : null;
@@ -315,17 +315,17 @@ ${headerBlock()}
 
   <h2 style="margin-top:44px">Map this yourself</h2>
   ${ctx.viewToken
-    ? `<p>This map is live. Open it and every tract is yours to interrogate — hover a tract for its
+    ? `<p>This map is live. Open it to hover a tract for its
          figure, recolour the classification, or bring a CSV with a column of tract or county
-         ${esc('FIPS')} codes and Vizzie joins it to these same boundaries. No shapefile, no
-         download, no GIS install. Reading needs no account; saving a copy does.</p>
+         ${esc('FIPS')} codes and Vizzie joins it to these same boundaries in your browser. Reading
+         needs no account; saving a copy does.</p>
        <p style="display:flex;gap:12px;flex-wrap:wrap">
          <a class="btn" href="${esc(appUrl)}/?${esc(utm)}#view=t${esc(ctx.viewToken)}">Open this map in the studio</a>
          <a class="btn ghost" href="${esc(censusDeepLink)}">Make your own census maps of ${esc(facts.name)}</a>
        </p>`
     : `<p>Everything above is public data. Bring a CSV with a column of tract or county
-         ${esc('FIPS')} codes and Vizzie joins it to these same boundaries — no shapefile, no
-         download, no GIS install. Reading this page needs no account; saving a map, adding your
+         ${esc('FIPS')} codes and Vizzie joins it to these same boundaries in your browser.
+         Reading this page needs no account; saving a map, adding your
          own data or publishing does.</p>
        <p><a class="btn" href="${esc(censusDeepLink)}">Open ${esc(facts.name)}'s census maps in Vizzie</a></p>`}
 

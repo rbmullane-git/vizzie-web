@@ -41,6 +41,19 @@ const SITE = 'https://www.vizzie.org';
 const APP = 'https://app.vizzie.org';
 const OUT = join(WEB, 'ejscreen');
 
+// Card text for this page. The examples' own descriptions (in ~/vizzie) still
+// carry the older wording ("The pattern is the point:", "Texas reads along its
+// industry"); update them there and these overrides can go.
+const BLURB = {
+  'ejscreen-ca':
+    '3,012 of California’s tracts score zero, while 1,042 sit in the national top fifth on eleven of the thirteen.',
+  'ejscreen-tx':
+    'The Houston ship channel, the Permian and the border colonias each show up as their own band of colour.',
+  'ejscreen-ny':
+    'New York splits hard between the five boroughs and everywhere else, and the variation within the city is ' +
+    'sharper than across the state: neighbouring tracts in the Bronx sit at opposite ends of the scale.',
+};
+
 const STATES = [
   { code: 'ca', slug: 'ejscreen-ca', name: 'California' },
   { code: 'tx', slug: 'ejscreen-tx', name: 'Texas' },
@@ -96,7 +109,7 @@ function loadState(s) {
     title: example.name,
     // The example's description is written for someone standing in front of the
     // map; the first sentence is the part that works as a card.
-    blurb: `${String(example.description).split('. ')[1] || ''}.`.trim(),
+    blurb: BLURB[s.slug] || `${String(example.description).split('. ')[1] || ''}.`.trim(),
   };
 }
 
@@ -115,7 +128,7 @@ const SPELT = { 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve', 13
 const title =
   'EJScreen after EPA took it down — the data, mapped again | Vizzie';
 const description =
-  `EPA removed EJScreen in February 2025. The data is US public domain and survives. ` +
+  `EPA removed EJScreen in February 2025. The data is US public domain and still downloadable. ` +
   `${num(totalRows)} census tracts across California, Texas and New York, on a live map ` +
   `you can open in a browser, plus the CSVs to download.`;
 
@@ -217,57 +230,54 @@ ${headerBlock()}
   <p class="kicker">Public data, still public</p>
   <h1>EJScreen, after EPA took it down</h1>
   <p class="lead">EPA removed its Environmental Justice Screening and Mapping tool on
-     5 February 2025, and shut it down the following month. The tool is gone. The data is
-     not — it is a US federal government work, it was never in copyright, and it is still
-     downloadable. Here it is on a map again.</p>
+     5 February 2025, and shut it down the following month. The data is a US federal government
+     work: it was never in copyright, and it is still downloadable. Here it is on a map again.</p>
 
   <div class="grid g3" style="margin-top:32px">
           ${cards}
   </div>
 
   <h2>What the colour means</h2>
-  <p>EJScreen combines thirteen environmental indicators — particulate matter, ozone, diesel
+  <p>EJScreen combines thirteen environmental indicators (particulate matter, ozone, diesel
      particulates, traffic proximity, lead paint, proximity to Superfund, risk-management-plan
      and hazardous-waste sites, wastewater discharge, nitrogen dioxide, drinking water and
-     underground storage tanks — with a demographic index, and reports where each census tract
+     underground storage tanks) with a demographic index, and reports where each census tract
      sits against the rest of the country.</p>
   <p>These maps colour each tract by <b>how many of the thirteen it lands in the national top
-     20% for</b>: a single number from 0 to 13. It is a blunt measure and a legible one. The
-     pattern it shows is concentration — in California ${num(caZero)} tracts score zero while
-     ${num(caPeakCount)} score ${SPELT[caPeakScore] ?? caPeakScore}. Burden stacks up in
-     particular places rather than spreading out.</p>
+     20% for</b>: a single number from 0 to 13. It is a blunt measure and a legible one. In
+     California ${num(caZero)} tracts score zero while ${num(caPeakCount)} score
+     ${SPELT[caPeakScore] ?? caPeakScore}.</p>
 
   <div class="note">
-    <p style="margin:0">Every indicator keeps EPA's own field name — <code>PM25</code>,
-       <code>DSLPM</code>, <code>PTRAF</code>, <code>P_DEMOGIDX_2</code> — so the EJScreen
+    <p style="margin:0">Every indicator keeps EPA's own field name (<code>PM25</code>,
+       <code>DSLPM</code>, <code>PTRAF</code>, <code>P_DEMOGIDX_2</code>), so the EJScreen
        technical documentation still describes the columns you are looking at.</p>
   </div>
 
   <h2>Where this copy comes from</h2>
   <p>EPA's own service stopped answering. The archival copy used here is the
      <a href="https://doi.org/10.7910/DVN/RLR5AX" rel="noopener">Harvard Dataverse deposit</a>
-     made by the Public Environmental Data Partners after the shutdown — specifically the
+     made by the Public Environmental Data Partners after the shutdown, specifically the
      tract-level file with US-relative percentiles from the 2024 release, version 2.32.</p>
-  <p>Several ArcGIS mirrors of EJScreen are also circulating. They are worth knowing about and
-     worth checking: two of the most visible ones are labelled as census tracts but actually
+  <p>Several ArcGIS mirrors of EJScreen are also circulating. Two of the most visible ones are labelled as census tracts but actually
      contain ${num(EXTERNAL.mirrorBlockGroups)} <em>block groups</em>, and the one genuine tract service carries
      state-relative rather than national percentiles. Percentiles that compare a tract to its
      own state answer a different question from percentiles that compare it to the country.</p>
 
   <h2>Download the data</h2>
   <p>Plain CSV, one row per census tract, 35 columns. The join key is <code>GEOID</code>, the
-     standard 11-digit census tract identifier — the leading zero matters
+     standard 11-digit census tract identifier, and the leading zero matters
      (California is <code>06</code>).</p>
   <table class="dl">
       ${downloads}
   </table>
   <p>Cut per state rather than shipped as one national file, because the national tract table
      runs to ${num(EXTERNAL.nationalTracts)} rows and would quietly truncate on load. If you want a state that
-     is not here, <a href="mailto:hello@vizzie.org">ask</a> — it is a one-line change.</p>
+     is not here, <a href="mailto:hello@vizzie.org">ask</a>; it is a one-line change.</p>
 
   <h2>Map your own data against it</h2>
   <p>These tracts are the same boundaries Vizzie joins any tract-keyed spreadsheet to, so a
-     CSV of your own — sites, facilities, case counts, service locations — lands on the same
+     CSV of your own (sites, facilities, case counts, service locations) lands on the same
      map as the EJScreen layer. See
      <a href="/geography/us-tract/">US census tracts</a> for how the codes are built and what
      they roll up into.</p>
@@ -275,7 +285,7 @@ ${headerBlock()}
      <a class="btn ghost" data-app="/#example=ejscreen-ca">Open the California map</a></p>
 
   <p class="prov">
-    EJScreen version 2.32 (2024) — U.S. Environmental Protection Agency. US Government
+    EJScreen version 2.32 (2024), U.S. Environmental Protection Agency. US Government
     public domain (17 U.S.C. §105); attributed here as good practice rather than obligation.
     Archived copy: Harvard Dataverse <code>doi:10.7910/DVN/RLR5AX</code>, retrieved
     22 September 2026. Tract boundaries: U.S. Census Bureau 2020 cartographic boundary files.

@@ -55,24 +55,22 @@ const EDITORIAL = {
     searchName: 'Austin',
     headline: 'Austin and Travis County, Texas',
     intro:
-      `Texas's capital county, and a place whose county-level averages hide more than they show. ` +
-      `The tract map below is the reason to look underneath them.`,
+      `Texas's capital county. Its county-level averages are high, and income varies widely ` +
+      `from tract to tract beneath them.`,
     heading: 'What the tract map shows',
     body: `
-      <p>Travis County added <b>244,000 people in a decade</b> — a 23% rise between the 2013 and 2023
-         American Community Surveys. Median household income is $97,169, around $21,000 above both
-         the Texas and the national figure. On the county-level measures it is prosperous and
-         fast-growing, and the comparison table above says nothing more than that.</p>
-      <p>The tract map says what the table cannot. Sort the county's 286 valued tracts into five
-         equal groups by income and <b>the top fifth averages $184,323 against $53,743 in the
-         bottom fifth</b> — a ratio of 3.4 to 1 inside a single administrative boundary. The pattern is
-         geographic, not scattered: income falls as you move east across the county (a correlation
+      <p>Travis County added <b>244,000 people in a decade</b>, a 23% rise between the 2013 and 2023
+         American Community Surveys. Median household income is $97,169, around $21,000 above the
+         Texas figure and $18,600 above the national one. On the county-level measures it is
+         prosperous and fast-growing.</p>
+      <p>Sort the county's 286 valued tracts into five equal groups by income and <b>the top fifth
+         averages $184,323 against $53,743 in the bottom fifth</b>, a ratio of 3.4 to 1 inside a single
+         administrative boundary. Income falls as you move east across the county (a correlation
          of −0.40 between a tract's longitude and its median income), so the large western tracts
          sit in the top classes while the dense central and eastern ones sit two and three classes
          below.</p>
-      <p>Home ownership runs at 53% against 65% nationally, despite the higher income — the other
-         half of the same story, a county where earning well and owning have come apart. Just 1.7%
-         of commuters travel by public transport.</p>`,
+      <p>Home ownership runs at 53% against 65% nationally, while median income is above the
+         national figure. Just 1.7% of commuters travel by public transport.</p>`,
   },
 
   'santa-clara-county-ca': {

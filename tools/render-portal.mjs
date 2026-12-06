@@ -357,6 +357,20 @@ export function renderPortalPage(portal, stats, ctx) {
   const slug = portal.slug || '';
   const name = cleanName(portal);
   const country = portal.country || portal.countryCode || '';
+  // The most specific place the portal serves, written so it reads in a
+  // sentence: "for Boston", "for the United States", "with worldwide coverage".
+  const NEEDS_THE = new Set(['United States', 'United Kingdom', 'Netherlands', 'European Union']);
+  const REGIONAL = {
+    Global: 'with worldwide coverage',
+    'Asia-Pacific (regional)': 'for the Asia-Pacific region',
+    'Pacific (regional)': 'for the Pacific region',
+  };
+  const placeLabel = portal.city || portal.region || '';
+  const forPlace = placeLabel
+    ? `for ${placeLabel}`
+    : REGIONAL[country] || (country
+      ? `for ${NEEDS_THE.has(country) ? 'the ' : ''}${country}`
+      : 'for its region');
   const platform = portal.platform || '';
   const baseUrl = portal.baseUrl || '';
   const dataAppValue = portal.dataAppValue || '/';
@@ -415,7 +429,7 @@ export function renderPortalPage(portal, stats, ctx) {
     (count === null
       ? `${name} is an open-data portal${country ? ` (${country})` : ''} connected live in Vizzie. `
       : `${name} publishes ${num(count)} open datasets${country ? ` (${country})` : ''}. `) +
-    `See ${promised}, and turn any of it into a map with Vizzie — no download.`;
+    `See ${promised}, and map any of it in Vizzie in your browser.`;
   const description = trim(rawDesc, 158);
 
   // Kicker: country (+ region/city)
@@ -424,10 +438,10 @@ export function renderPortalPage(portal, stats, ctx) {
 
   // Lead one-liner
   const lead = count === null
-    ? `The open-data portal for ${esc(country || 'this region')}, connected live in Vizzie — ` +
-      `browse its datasets and turn any of them into a map or chart.`
+    ? `The open-data portal ${esc(forPlace)}, connected live in Vizzie. ` +
+      `Browse its datasets and map or chart the ones you need.`
     : `${esc(name)} publishes <b style="color:var(--text)">${esc(num(count))}</b> open datasets` +
-      `${country ? ` for ${esc(country)}` : ''}. Browse them live in Vizzie and turn any one into a map or chart.`;
+      ` ${esc(forPlace)}. Browse them live in Vizzie and map or chart the ones you need.`;
 
   // ---- Stats band ----
   const statCells = [];
@@ -458,8 +472,8 @@ export function renderPortalPage(portal, stats, ctx) {
     ? ` Reuse terms are set out in the portal's <a href="${esc(portal.tosUrl)}" target="_blank" rel="noopener">terms of service${portal.tosNote ? ` (${esc(portal.tosNote)})` : ''}</a>.`
     : '';
   const whatItIs =
-    `<p class="prose"><b>${esc(name)}</b> is the open-data portal for ${esc(country || 'this region')}` +
-    `${portal.region ? `, covering ${esc(portal.region)}` : ''}. It runs on ${platformBlurb(platform)}.` +
+    `<p class="prose"><b>${esc(name)}</b> is the open-data portal ${esc(forPlace)}` +
+    `. It runs on ${platformBlurb(platform)}.` +
     `${baseLink ? ` You can browse it directly at ${baseLink}.` : ''}${tosClause}</p>`;
 
   // ---- Licence profile ----
@@ -491,11 +505,10 @@ export function renderPortalPage(portal, stats, ctx) {
             ? `every dataset here is covered by it`
             : `${esc(num(blanket.count))} datasets here are covered by it even though they carry no licence
           of their own`}. That is a stronger position than an undeclared catalogue, where nothing grants
-          permission at all — but the portal's terms are what govern, so read them before you rely on
+          permission at all, but the portal's terms are what govern, so read them before you rely on
           the data. Vizzie resolves each dataset to the same licence and writes the attribution line
           for you when you export or publish.</p>
-        ${declaredRows}
-        ${portal.notes ? `<p class="prose">${esc(trim(portal.notes, 220))}</p>` : ''}`;
+        ${declaredRows}`;
   } else if (undeclaredWhole !== null) {
     let framing;
     if (undeclaredWhole > 50) {
@@ -503,7 +516,7 @@ export function renderPortalPage(portal, stats, ctx) {
     } else if (undeclaredWhole >= 20) {
       framing = `a <b>significant share</b> of datasets here declare no licence`;
     } else {
-      framing = `<b>most datasets here are clearly licensed</b> — only a small share are undeclared`;
+      framing = `<b>most datasets here are clearly licensed</b> and only a small share are undeclared`;
     }
     const declared = licences
       .filter((l) => l && String(l.cls).toUpperCase() !== 'UNDECLARED')
@@ -524,44 +537,50 @@ export function renderPortalPage(portal, stats, ctx) {
     let rightsClause = '';
     if (rights) {
       const share = (n) => Math.round((n / rights.classified) * 100);
+      // A share that rounds to 0% reads as "none", which contradicts the clause
+      // after it ("0% carry a share-alike condition, so work built on them...").
+      // Below 1%, give the count instead.
+      const howMany = (n, one, many) =>
+        share(n) === 0 ? `${num(n)} ${n === 1 ? one : many}` : `${share(n)}% ${many.replace(/^datasets? /, '')}`;
       const parts = [];
       if (rights.commercial) {
         parts.push(share(rights.commercial) >= 99
           ? `<b>essentially all of them can be used commercially</b>`
           : `<b>${share(rights.commercial)}% can be used commercially</b>`);
       }
-      if (rights.shareAlike) parts.push(`${share(rights.shareAlike)}% carry a share-alike condition, so work built on them has to be published under the same terms`);
-      if (rights.nonCommercial) parts.push(`${share(rights.nonCommercial)}% are non-commercial only`);
-      if (rights.noDerivatives) parts.push(`${share(rights.noDerivatives)}% forbid derivatives, which rules out remapping them`);
+      if (rights.shareAlike) {
+        parts.push(rights.shareAlike === 1 && share(1) === 0
+          ? `1 dataset carries a share-alike condition, so work built on it has to be published under the same terms`
+          : `${howMany(rights.shareAlike, 'dataset carries', 'datasets carry')} a share-alike condition, so work built on them has to be published under the same terms`);
+      }
+      if (rights.nonCommercial) parts.push(`${howMany(rights.nonCommercial, 'dataset is', 'datasets are')} non-commercial only`);
+      if (rights.noDerivatives) parts.push(`${howMany(rights.noDerivatives, 'dataset forbids', 'datasets forbid')} derivatives, which rules out remapping ${rights.noDerivatives === 1 && share(1) === 0 ? 'it' : 'them'}`);
       if (parts.length) {
         rightsClause = `<p class="prose">Of the ${num(rights.classified)} datasets here whose licence
           Vizzie can identify, ${parts.join('; ')}. Attribution is required by almost every open
-          licence — Vizzie writes the attribution line for you when you export or publish.</p>`;
+          licence, and Vizzie writes the attribution line for you when you export or publish.</p>`;
       }
     }
-    const noteClause = portal.notes
-      ? `<p class="prose">${esc(trim(portal.notes, 220))}</p>`
-      : '';
+    // portal.notes is the compliance matrix's internal analyst note. It names
+    // code identifiers and internal licence positions, so it is never rendered.
     licenceSection = `
         <div class="callout">
           <div class="big"><b>${undeclaredWhole}%</b> of datasets here declare no licence</div>
         </div>
-        <p class="prose">On ${esc(name)}, ${framing}. It's important to know that
-          <b>"no licence declared" is not the same as public-domain or free-to-use</b>. Undeclared
-          data carries no explicit permission to copy, adapt, or redistribute it — so reusers should
+        <p class="prose">On ${esc(name)}, ${framing}.
+          <b>"No licence declared" is not the same as public-domain or free-to-use</b>. Undeclared
+          data carries no explicit permission to copy, adapt, or redistribute it, so reusers should
           treat it cautiously and check with the publisher before relying on it. Vizzie flags each
           dataset's licence (or its absence) so you can see this before you build.</p>
         ${licenceRows}
-        ${rightsClause}
-        ${noteClause}`;
+        ${rightsClause}`;
   } else {
     const src = portal.licenceSource || 'each dataset';
     licenceSection = `
         <p class="prose">Licences here are declared per dataset via ${esc(src)}. A machine-readable
           summary of the licence mix isn't available yet, but Vizzie surfaces each dataset's declared
-          licence (or notes when none is given) as you browse — remember that an <b>undeclared</b>
-          licence is not the same as public-domain or free-to-use, so check before you reuse.</p>
-        ${portal.notes ? `<p class="prose">${esc(trim(portal.notes, 220))}</p>` : ''}`;
+          licence (or notes when none is given) as you browse. An <b>undeclared</b> licence is not
+          the same as public-domain or free-to-use, so check before you reuse.</p>`;
   }
 
   // ---- Top publishers ----
@@ -619,12 +638,12 @@ export function renderPortalPage(portal, stats, ctx) {
       heading: 'Ward-level tables, mapped automatically',
       lead:
         "Most of Tokyo's municipal data arrives as a <b style=\"color:var(--text)\">table keyed by ward</b> " +
-        '— land use by ward, population by ward, facilities by ward — with no geometry attached. Normally that ' +
+        '(land use by ward, population by ward, facilities by ward) with no geometry attached. Normally that ' +
         'means tracking down boundary files, matching them to your rows, and fixing the codes that do not line ' +
         'up before you can draw anything.',
       body:
-        'Vizzie already holds the boundaries. All <b style="color:var(--text)">62 Tokyo municipalities</b> — the ' +
-        '23 special wards plus the 26 cities, 5 towns and 8 villages — are loaded, so a ward-keyed table becomes ' +
+        'Vizzie already holds the boundaries. All <b style="color:var(--text)">62 Tokyo municipalities</b> (the ' +
+        '23 special wards plus the 26 cities, 5 towns and 8 villages) are loaded, so a ward-keyed table becomes ' +
         'a map without a join step. Vizzie matches on whichever key your data happens to use:',
       keys: [
         ['Ward name（千代田区）', '\u2713'],
@@ -643,7 +662,6 @@ export function renderPortalPage(portal, stats, ctx) {
     : `
     <section>
       <div class="wrap">
-        <div class="kicker">Boundaries included</div>
         <h2>${esc(coverage.heading)}</h2>
         <p class="prose">${coverage.lead}</p>
         <p class="prose">${coverage.body}</p>
@@ -678,7 +696,7 @@ export function renderPortalPage(portal, stats, ctx) {
     exampleSection = `<div class="grid g3">
           <a class="card example" data-app="${esc(dataAppValue)}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column">
             <h3>No maps from this portal yet</h3>
-            <p>Be the first — browse ${esc(name)} in Vizzie and build one in a few clicks.</p>
+            <p>Browse ${esc(name)} in Vizzie and build the first one.</p>
             <span class="openlink" style="margin-top:auto;padding-top:12px;color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:4px">Browse this portal</span>
           </a>
         </div>`;
@@ -709,7 +727,7 @@ export function renderPortalPage(portal, stats, ctx) {
         name: name,
         url: baseUrl || canonical,
         description:
-          `${name} is the open-data portal for ${country || 'its region'}` +
+          `${name} is the open-data portal ${forPlace}` +
           `${platform ? `, running on ${platform}` : ''}` +
           `${count !== null ? `, with ${num(count)} datasets` : ''}.`,
         // The licence most of this catalogue carries. schema.org wants one
@@ -784,7 +802,6 @@ export function renderPortalPage(portal, stats, ctx) {
     <!-- What it is -->
     <section>
       <div class="wrap">
-        <div class="kicker">What it is</div>
         <h2>About ${esc(name)}</h2>
         ${whatItIs}
       </div>
@@ -793,8 +810,7 @@ export function renderPortalPage(portal, stats, ctx) {
     <!-- Licence profile -->
     <section>
       <div class="wrap">
-        <div class="kicker">Licence profile</div>
-        <h2 style="margin-bottom:20px">Can you reuse the data?</h2>
+        <h2 style="margin-bottom:20px">Licences and reuse</h2>
         ${licenceSection}
       </div>
     </section>
@@ -802,8 +818,7 @@ export function renderPortalPage(portal, stats, ctx) {
     <!-- Top publishers -->
     <section>
       <div class="wrap">
-        <div class="kicker">Top publishers</div>
-        <h2>Who publishes here</h2>
+        <h2>Top publishers</h2>
         ${publisherSection}
       </div>
     </section>
@@ -811,7 +826,6 @@ export function renderPortalPage(portal, stats, ctx) {
     <!-- Example maps -->
     <section>
       <div class="wrap">
-        <div class="kicker">See what you can do</div>
         <h2>Example maps built from it</h2>
         ${exampleSection}
       </div>

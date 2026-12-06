@@ -100,29 +100,26 @@ const VARIANTS = [
 const SHARED = {
   lead: `Vizzie is a mapping and analytics studio connected to the world's open data.
          There's nothing to download, and you don't need a GIS
-         specialist to build beautiful maps, charts, and data stories.`,
+         specialist to build maps, charts and data stories.`,
   primaryCta: 'Start free',
   secondaryCta: 'Explore a live map first',
   // A real map of a real place, above the fold — not a product screenshot.
   heroImage: '/og-vancouver-street-trees-v4.png',
   heroImageAlt:
     'Vizzie mapping 150,000 Vancouver street trees in 3D, extruded by height and coloured by genus, with charts alongside',
+  // Two plain paragraphs, no run-in slogan heads: the three bold "No X" heads
+  // were the card triad the founder rejected on the homepage (unslop, 6 Dec 2026).
+  // Time claims ("a couple of clicks", "ten minutes") are out until there is a
+  // measured time-to-first-map to back them.
   proof: [
     {
-      h: 'Nothing to download',
-      p: `Connect straight to ${FACTS.portalCount} open data portals across ${FACTS.countryCount}
-          countries and regions and pull a dataset onto a map in a couple of clicks. No shapefiles,
-          no ETL, no waiting on a data team.`,
+      p: `Vizzie connects to ${FACTS.portalCount} open-data portals across ${FACTS.countryCount}
+          countries and regions. Pick a dataset and put it on a map, then run joins, choropleths,
+          3D extrusion and catchments in the browser, with no code.`,
     },
     {
-      h: 'No GIS specialist needed',
-      p: `Joins, choropleths, 3D extrusion and catchments without a single line of code —
-          and without the week of training a traditional GIS package assumes.`,
-    },
-    {
-      h: 'Client-ready, not screenshot-ready',
-      p: `Publish an interactive map on its own link, or drop a finished graphic into a
-          report — without the detour through Illustrator and PowerPoint.`,
+      p: `When it's ready, publish an interactive map on its own link or export a finished
+          graphic for a report.`,
     },
   ],
 };
@@ -251,14 +248,14 @@ function render(v) {
     <section class="lp-proof">
       <div class="wrap">
         ${SHARED.proof
-          .map((c) => `<p class="lp-point"><b>${esc(c.h)}.</b> ${esc(c.p.replace(/\s+/g, ' ').trim())}</p>`)
+          .map((c) => `<p class="lp-point">${c.h ? `<b>${esc(c.h)}.</b> ` : ''}${esc(c.p.replace(/\s+/g, ' ').trim())}</p>`)
           .join('\n        ')}
       </div>
     </section>
 
     <section class="lp-final">
       <div class="wrap">
-        <h2>Put your first map on the screen in ten minutes.</h2>
+        <h2>Make your first map in Vizzie.</h2>
         <div class="cta-row">
           <a class="btn" data-app="/#signup">${esc(SHARED.primaryCta)}</a>
         </div>
