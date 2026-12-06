@@ -1067,14 +1067,14 @@
       </div>
     </footer>
 
-    <!-- Video Tutorials: six short tutorials on R2 beside the intro video (a plain
+    <!-- Video Tutorials: eleven short tutorials on R2 beside the intro video (a plain
          <video src> needs no CORS). Captions are burned into the picture. The same
          list is in the app's projects page (src/features/learn/tutorials.ts). -->
     <dialog class="learn" id="learn" aria-labelledby="learn-title">
       <div class="lhead">
         <div>
           <h2 id="learn-title">Video Tutorials</h2>
-          <p>Six short videos, under six minutes in all. Each one picks up where the last left off.</p>
+          <p>Eleven short videos. The first six build one project, start to finish; the rest cover quick maps, catchments and selections.</p>
         </div>
         <button type="button" class="lclose" id="learn-close" aria-label="Close">×</button>
       </div>
@@ -1088,14 +1088,19 @@
     </dialog>
     <script>
       (function () {
-        var BASE = "https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/tutorials/v1/";
+        var BASE = "https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/tutorials/v2/";
         var TUTORIALS = [
-          { slug: "1-find-data", title: "Find data", length: "1:10", about: "Search a place, pick a source and add a dataset matched to boundaries." },
-          { slug: "2-make-a-map", title: "Make a map", length: "1:09", about: "Viz-it, then style the layer: column, colours, segments, opacity and basemap." },
-          { slug: "3-add-charts", title: "Add charts", length: "0:56", about: "Pick columns, choose a chart, rename it, adjust its settings, filter it to the map view." },
-          { slug: "4-sketch-and-notes", title: "Sketch and add notes", length: "0:49", about: "Circles, arrows and notes, kept on their own sketch layer." },
-          { slug: "5-present-with-frames", title: "Present with frames", length: "0:52", about: "Save views as frames, put them in order and present them." },
-          { slug: "6-export-and-publish", title: "Export and publish", length: "0:43", about: "Download a picture, publish a live map or a presentation as a link." }
+          { slug: "1-find-data", title: "Find data", length: "1:10", about: "Search a place, pick a portal and add a dataset to your project." },
+          { slug: "2-make-a-map", title: "Make a map", length: "1:10", about: "Viz-it, then style the layer: column, colours, segments, opacity and basemap." },
+          { slug: "3-add-charts", title: "Add charts", length: "0:51", about: "Pick columns, choose a chart, rename it and filter it to the map view." },
+          { slug: "4-sketch-and-notes", title: "Sketch and add notes", length: "0:53", about: "Circles and notes, kept on their own sketch layer." },
+          { slug: "5-present-with-frames", title: "Present with frames", length: "0:58", about: "Save views as frames, choose what each shows, reorder and present." },
+          { slug: "6-export-and-publish", title: "Export and publish", length: "0:48", about: "Download a picture, or publish a live map or a presentation as a link." },
+          { slug: "7-quick-maps-planning", title: "Quick maps: planning", length: "1:12", about: "Parcels, land use, zoning, transit stops and planning applications for a place." },
+          { slug: "8-quick-maps-natural-systems-and-hazards", title: "Quick maps: natural systems and hazards", length: "1:14", about: "Shading, contours, waterways and parks; wildfire, flood, sea level rise and risk scores." },
+          { slug: "9-quick-maps-census", title: "Quick maps: census", length: "1:03", about: "Census topics with a chart each, health and environment measures, and change over time." },
+          { slug: "10-catchments", title: "Catchments", length: "1:03", about: "Straight-line and walking catchments from a layer or an address, and crops to them." },
+          { slug: "11-select-and-copy", title: "Select and copy to a new layer", length: "0:47", about: "Select features on the map and copy them to an editable sketch layer." }
         ];
         var dlg = document.getElementById("learn");
         var video = document.getElementById("learn-video");
