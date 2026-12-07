@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1200" viewBox="0 0 1440 1200" fill="none" stroke="#f0dfe7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Pen marks in the manner of Vizzie's sketch layer (rings, an arrow, a note card
+       with its tail, a catchment-like dashed loop), very pale, as a page texture. -->
+  <path d="M 118 132 C 186 96, 330 98, 372 140 C 398 168, 360 214, 262 224 C 176 232, 94 214, 82 182 C 72 154, 112 128, 170 118 C 214 110, 262 110, 300 116"/>
+  <path d="M 1086 250 C 1140 300, 1186 336, 1262 350" />
+  <path d="M 1238 328 L 1264 351 L 1232 366" />
+  <path d="M 688 70 L 716 98 M 716 70 L 688 98" />
+  <circle cx="1262" cy="842" r="92" stroke-dasharray="10 12" />
+  <circle cx="1262" cy="842" r="5" fill="#f0dfe7" />
+  <path d="M 236 800 H 392 V 846 H 236 Z" />
+  <path d="M 236 846 L 196 902 L 250 846" />
+  <path d="M 790 990 C 830 978, 868 1002, 908 988 C 942 976, 968 996, 1004 986" />
+  <path d="M 560 520 C 590 492, 640 500, 648 530 C 656 562, 612 580, 582 566 C 552 552, 548 528, 566 512" />
+  <path d="M 64 560 C 96 600, 120 660, 108 720" stroke-dasharray="2 10" />
+  <path d="M 980 640 C 1010 616, 1060 620, 1074 652" />
+  <path d="M 420 1120 C 470 1090, 560 1094, 600 1124 C 628 1146, 590 1176, 520 1178 C 452 1180, 404 1160, 412 1138" />
+</svg>

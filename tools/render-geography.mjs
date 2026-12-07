@@ -194,7 +194,7 @@ ${styleBlock()}
   main p { max-width: 720px; margin-bottom: 14px; }
   main p + p { margin-top: 0; }
   main h2 + p, main h2 + table { margin-top: 14px; }
-  code { background: rgba(255,255,255,0.06); padding: 0 3px; border-radius: 4px; font-size: 0.92em; }
+  code { background: var(--color-paper-3); padding: 0 3px; border-radius: 4px; font-size: 0.92em; }
   .prov { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 40px; }
 </style>
 </head>

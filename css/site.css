@@ -1,6 +1,6 @@
 /* Hallmark · shape: Narrative Workflow (draw b23528) · genre: modern-minimal · theme: brand · redesign: full · job: sign up · draw: b23528 · copy: verbatim
- * paper: oklch(17.7% 0.011 260.6) · accent: oklch(55.3% 0.213 347) · display: Overpass 800 · body: Overpass 400 · hero: Stage · nav: edge-aligned · footer: statement (home), colophon (other pages) · signature: the intro film of a real map being made, playing large in the hero
- * axes: dark/grotesk-heavy/chromatic-magenta · posture: restrained · imagery: the user's own · contrast: pass · fold: pass · v2.0.0 */
+ * paper: oklch(99% 0.003 347) · accent: oklch(55.3% 0.213 347) · display: Overpass 800 · body: Overpass 400 · hero: Stage · nav: edge-aligned · footer: statement (home), colophon (other pages) · signature: the intro film of a real map being made, playing large in the hero
+ * axes: light/grotesk-heavy/chromatic-magenta · posture: restrained · imagery: the user's own · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the old page argued nothing; the nine-steps table now makes the argument (five tools, three moves) before the stages show each move */
 /* Hallmark · the site's one stylesheet: tokens, base, chrome (nav, footer, controls) and the legacy classes the generated pages (portals, geography, brand, landing, EJScreen) still use, mapped onto the same tokens. The homepage adds /css/home.css. */
 
@@ -17,7 +17,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
@@ -28,17 +28,21 @@
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
-  /* Vizzie brand: magenta #D32B96 (logo), #C2228A (buttons, white text 5.4:1), Overpass,
-     and the app's own dark (#0E1116) as the paper. */
-  --color-paper: oklch(17.7% 0.011 260.6); --color-paper-2: oklch(21.5% 0.012 260.6); --color-paper-3: oklch(26% 0.014 260.6);
-  --color-ink: oklch(95.5% 0.006 260.6); --color-ink-2: oklch(83% 0.013 260.6); --color-muted: oklch(70% 0.015 260.6);
-  --color-rule: oklch(30% 0.014 260.6); --color-rule-strong: oklch(44% 0.016 260.6);
-  --color-brand: oklch(59.2% 0.222 347.3); --color-brand-2: oklch(66% 0.018 260.6); --color-brand-3: oklch(50% 0.018 260.6);
+  /* Vizzie brand: magenta #D32B96 (logo), #C2228A (buttons, white text 5.4:1), Overpass.
+     White paper, near-black ink. The app's own dark (#0E1116) is the "night" set, kept for
+     the video wells, the closing band and the county maps whose ramp is stepped for dark. */
+  --color-paper: oklch(99% 0.003 347); --color-paper-2: oklch(95.8% 0.008 347); --color-paper-3: oklch(92% 0.011 347);
+  --color-ink: oklch(17% 0.012 347); --color-ink-2: oklch(33% 0.014 347); --color-muted: oklch(47% 0.014 347);
+  --color-rule: oklch(88% 0.011 347); --color-rule-strong: oklch(70% 0.014 347);
+  --color-brand: oklch(59.2% 0.222 347.3); --color-brand-2: oklch(72% 0.03 260); --color-brand-3: oklch(55% 0.025 260);
   --color-accent: oklch(55.3% 0.213 347); --color-accent-2: oklch(50.7% 0.197 347); --color-accent-ink: oklch(98.5% 0.004 347);
-  --color-accent-text: oklch(68% 0.18 345);
-  --color-focus: oklch(70% 0.18 345);
-  --color-yes: oklch(68% 0.14 155); --color-part: oklch(78% 0.14 75); --color-no: oklch(46% 0.012 260.6);
-  --scrim: oklch(14% 0.011 260.6 / 0.8);
+  --color-accent-text: oklch(52% 0.205 347);
+  --color-focus: oklch(55% 0.21 347);
+  --color-night: oklch(17.7% 0.011 260.6); --color-night-2: oklch(25% 0.013 260.6); --color-night-ink: oklch(95% 0.006 260.6); --color-night-muted: oklch(80% 0.012 260.6);
+  --color-night-accent: oklch(72% 0.16 345); --color-night-rule: oklch(40% 0.014 260.6);
+  --color-yes: oklch(56% 0.13 155); --color-part: oklch(74% 0.14 75); --color-no: oklch(82% 0.01 347);
+  --color-sketch: oklch(86% 0.04 347);
+  --scrim: oklch(17.7% 0.011 260.6 / 0.86);
   --font-display: "Overpass", ui-sans-serif, system-ui, sans-serif; --font-body: "Overpass", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 8px; --radius-input: 8px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.025em; --display-weight: 800; --nav-h: 72px;
@@ -56,7 +60,7 @@
 html, body { overflow-x: clip; }
 html { scrollbar-color: var(--color-rule-strong) var(--color-paper); scroll-padding-top: var(--space-3xl); }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent-text); }
-::selection { background: color-mix(in oklab, var(--color-accent) 40%, transparent); color: var(--color-ink); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }

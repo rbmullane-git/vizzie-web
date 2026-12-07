@@ -112,8 +112,8 @@ const extraStyle = `<style>
       .asset { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; }
       .swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
       .sw { display: flex; align-items: center; justify-content: center; border-radius: 4px; padding: 22px 14px; min-height: 120px; }
-      .sw.dark { background: var(--bg); border: 1px solid var(--line); }
-      .sw.light { background: #ffffff; }
+      .sw.dark { background: var(--color-night); border: 1px solid var(--line); }
+      .sw.light { background: var(--color-paper); border: 1px solid var(--line); }
       .sw img { max-width: 100%; }
       .note { font-size: 14px; }
       .dls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
