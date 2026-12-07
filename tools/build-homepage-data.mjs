@@ -208,10 +208,10 @@ function replaceRegion(source, begin, end, replacement, what) {
   return source.slice(0, i) + replacement + source.slice(j + end.length);
 }
 
-// The deep-links and API pages carry the same inline facts (data-fact spans),
+// The deep-links, API and Copilot pages carry the same inline facts (data-fact spans),
 // so they are refreshed by the same build — figures are never typed into a
 // page by hand.
-for (const slug of ['link', 'api']) {
+for (const slug of ['link', 'api', 'copilot']) {
   const file = join(WEB, slug, 'index.html');
   if (!existsSync(file)) continue;
   const page = readFileSync(file, 'utf8');

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vizzie in Microsoft 365 Copilot — help and support</title>
+    <meta
+      name="description"
+      content="How to use the Vizzie agent in Microsoft 365 Copilot: what it does, how to add it, signing in and out, your data, and how to get help."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://www.vizzie.org/copilot/" />
+    <meta property="og:title" content="Vizzie in Microsoft 365 Copilot" />
+    <meta
+      property="og:description"
+      content="Find open government data for a place and map it, from Copilot Chat in Teams, Outlook and the web."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.vizzie.org/copilot/" />
+    <meta property="og:site_name" content="Vizzie" />
+    <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <style>
+      /* Page-specific: a reference page (prose, tables, link and code examples) on the site's tokens */
+      .doc { --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; padding-block: var(--space-2xl) var(--space-3xl); }
+      .doc-body > * { max-width: 54rem; }
+      .doc-body h1 { font-size: var(--text-display-s); line-height: 1.04; max-width: 22ch; }
+      .doc-body h2 { margin: var(--space-2xl) 0 var(--space-sm); font-size: var(--text-2xl); line-height: 1.15; max-width: none; }
+      .doc-body p { margin-block: var(--space-sm); }
+      .doc-body h1 + p { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
+      .doc-body ul { margin-block: var(--space-sm); padding-left: var(--space-lg); }
+      .doc-body li { margin-block: var(--space-2xs); color: var(--color-ink-2); }
+      .doc-body a:not(.ex) { color: var(--color-accent-text); text-decoration-color: color-mix(in oklab, var(--color-accent-text) 45%, transparent); text-underline-offset: 0.2em; }
+      .doc-body a:not(.ex):hover { text-decoration-color: currentColor; }
+      .doc-body strong { color: var(--color-ink); }
+      code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-paper-3); border-radius: calc(var(--radius-input) / 2); padding: var(--space-3xs) var(--space-2xs); }
+      table { border-collapse: collapse; width: 100%; margin-block: var(--space-md); font-size: var(--text-sm); line-height: 1.5; }
+      th, td { text-align: left; vertical-align: top; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-rule); }
+      th { background: var(--color-paper-2); font-weight: 700; }
+      td { color: var(--color-ink-2); }
+      td code { white-space: nowrap; color: var(--color-ink); }
+      .ex { display: block; margin-block: var(--space-xs); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); color: var(--color-accent-text); text-decoration: none; overflow-wrap: anywhere; transition: border-color var(--dur-short) var(--ease-out); }
+      .ex:hover { border-color: var(--color-rule-strong); }
+      .ex .what { display: block; margin-top: var(--space-3xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+      pre { margin-block: var(--space-sm); padding: var(--space-sm) var(--space-md); overflow-x: auto; background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.5; color: var(--color-ink-2); }
+      @media (max-width: 40rem) {
+        table { display: block; overflow-x: auto; }
+        td:not(:first-child) { min-width: 13rem; }
+        th, td { padding: var(--space-xs); }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav site">
+      <div class="container">
+        <a class="wordmark" href="/" aria-label="Vizzie home">
+          <svg class="mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+            <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="word">Vizzie</span><span class="beta">beta</span>
+        </a>
+        <nav class="nav-actions" aria-label="Account">
+          <a class="navlink" data-app="/">Log in</a>
+          <a class="btn btn--quiet btn--small" data-app="/#signup">Sign up</a>
+        </nav>
+      </div>
+    </header>
+    <main class="doc">
+      <div class="container doc-body">
+        <h1>Vizzie in Microsoft 365 Copilot</h1>
+        <p>
+          The Vizzie agent finds open government data about places and maps it,
+          from Copilot Chat in Teams, Outlook, the Microsoft 365 app and
+          copilot.microsoft.com. Ask for census figures, council and state
+          datasets, boundaries or a walking catchment for a place, and the agent
+          answers with a map that opens in Vizzie with one link, with the
+          publisher and licence named.
+        </p>
+
+        <h2>What you can ask</h2>
+        <ul>
+          <li>“Map median rent by census tract in Denver, Colorado”</li>
+          <li>“Find open data on tree canopy in Fitzroy, Melbourne”</li>
+          <li>“Show everywhere within an 800 m walk of 1 Martin Place, Sydney”</li>
+          <li>“Map these values by county: 06001 = 12, 06075 = 18, 06085 = 9, 06081 = 15”</li>
+          <li>“Map household income in Chicago by census tract and save it to my Vizzie account”</li>
+        </ul>
+        <p>
+          Census topics cover the United States, Australia, the United Kingdom,
+          Canada, Singapore and Europe. Datasets come from
+          <span data-fact="portal-count">298</span> government open data portals in
+          <span data-fact="country-count">48</span> countries. A map can hold up to
+          five layers, and can be made from your own table of area codes and values.
+        </p>
+
+        <h2>Add the agent</h2>
+        <p>
+          In Copilot Chat, open <strong>Agents</strong>, choose
+          <strong>Get agents</strong> (or <strong>All agents</strong>), search for
+          <strong>Vizzie</strong> and add it. In Teams you can also find it in
+          <strong>Apps</strong>. If your organisation limits which apps people can
+          add, your IT administrator can approve Vizzie in the Microsoft 365 admin
+          centre under <strong>Integrated apps</strong>.
+        </p>
+
+        <h2>Signing in and out</h2>
+        <p>
+          Searching, making maps, boundaries and catchments need no sign-in, and
+          anyone can open a map link without a Vizzie account. Keeping a map in
+          your Vizzie account, changing a saved map or getting it ready to publish
+          needs you to sign in to Vizzie: the first time you ask, Copilot shows a
+          sign-in button, and Vizzie asks whether to allow the agent. It can save,
+          edit and prepare maps to publish in your account. It can’t open your
+          other projects or uploads.
+        </p>
+        <p>
+          To sign out, open your profile in
+          <a href="https://app.vizzie.org/">Vizzie</a> and remove Microsoft Copilot
+          under <strong>Connected apps</strong>. To remove the agent itself, remove
+          Vizzie from your agents in Copilot.
+        </p>
+
+        <h2>Your data</h2>
+        <p>
+          Vizzie receives what the agent sends for each request: the topic and
+          place you asked about, and, for a map, its title, notes and values. It
+          doesn’t receive the rest of your conversation or your files. Maps made
+          before you sign in are links that last 30 days. The
+          <a href="/privacy.html">privacy policy</a> has the detail, and the
+          <a href="/terms.html">terms</a> apply. Microsoft’s handling of your
+          Copilot conversation is covered by Microsoft’s own privacy terms.
+        </p>
+
+        <h2>Get help</h2>
+        <p>
+          Email <a href="mailto:hello@vizzie.org">hello@vizzie.org</a> with what
+          you asked and what happened, and the map link if there was one. We
+          answer within two working days (Melbourne, Australia). To delete your
+          Vizzie account and its data, see <a href="/data-deletion.html">data
+          deletion</a>.
+        </p>
+        <p class="sub">
+          The agent uses the <a href="/api/">Vizzie API and MCP server</a>, which
+          also works with Claude, ChatGPT and other assistants.
+        </p>
+      </div>
+    </main>
+    <footer class="foot site">
+      <div class="container">
+        <div class="foot-row">
+          <div class="legal">
+            <svg class="mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+              <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="copy">© 2026 Vizzie. Basemap © OpenStreetMap contributors.</span>
+          </div>
+          <nav class="foot-links" aria-label="Footer">
+            <a href="/portals/">Open data portals</a>
+            <a href="mailto:hello@vizzie.org">hello@vizzie.org</a>
+            <a href="/terms.html">Terms</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/data-deletion.html">Data deletion</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+    <script>
+      var APP_URL = "https://app.vizzie.org";
+      document.querySelectorAll("[data-app]").forEach(function (a) {
+        a.setAttribute("href", APP_URL + (a.getAttribute("data-app") || ""));
+      });
+    </script>
+  </body>
+</html>
