@@ -253,3 +253,12 @@ body.home { background-image: url(/css/sketch-field.svg); background-repeat: rep
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root { --font-hand: "Caveat", "Overpass", ui-sans-serif, cursive; }
 .hand { font-family: var(--font-hand); font-weight: 700; font-size: 1.48em; line-height: 0.8; letter-spacing: 0; color: var(--color-brand); }
+
+/* ---------- Hand-drawn icons under Connect, Explore, Share in the workflow table ----------
+   Magenta pen like the rings; drawn by default, drawn on once with script. */
+.flow-icon { display: block; margin-top: var(--space-sm); width: 84px; }
+.sketch-icon { display: block; width: 84px; height: auto; overflow: visible; }
+.sketch-icon path { fill: none; stroke: var(--color-brand); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js-sketch .flow-icon.sketched .sketch-icon path { transition: stroke-dashoffset 800ms var(--ease-out); }
+.js-sketch .flow-icon.sketched:not(.is-drawn) .sketch-icon path { stroke-dashoffset: 1; }
+@media (prefers-reduced-motion: reduce) { .js-sketch .flow-icon.sketched .sketch-icon path { transition: none; } }
