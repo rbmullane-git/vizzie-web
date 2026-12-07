@@ -1,5 +1,5 @@
 /* Hallmark · homepage sections; tokens, base and chrome are in /css/site.css */
-/* Hallmark · waive 38iii · rings around Connect, Explore, Share and 7 in 10, in the brand magenta · the user asked for the studio's sketch rings and notes on the stage titles; they are the product's own annotation marks */
+/* Hallmark · waive 38iii · magenta pen rings on Connect, Explore, Share and 7 in 10, and "Storytelling" in the hero head set in Caveat · the user asked for the studio sketch rings on the stage titles and for that one word hand-written in the same pen */
 /* Hallmark · waive 80 · sketch-field.svg and the rings are pen marks copied from the studio's sketch layer (rings, arrows) · they depict the product's own drawing tool at the user's request, not an object or a scene */
 /* Hallmark · waive 47c · a pale page texture of sketch marks behind the homepage · the user asked for a graphic background that references the sketch tool's drawing */
 /* Hallmark · waive 79 · the film caption under the hero video ends at y 765, 135px above the fold · the sentence and the open-presentation link sit under the film, below the text column the render reads */
@@ -244,3 +244,12 @@ body.home { background-image: url(/css/sketch-field.svg); background-repeat: rep
   .asks li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .asks span { text-align: left; max-width: none; }
 }
+
+/* ---------- The hand-written word in the hero head ----------
+   Caveat (OFL, /fonts/OFL-Caveat.txt), one weight, one role: this word. It reads
+   smaller than Overpass at the same size, so it is set a step larger. */
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/caveat-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --font-hand: "Caveat", "Overpass", ui-sans-serif, cursive; }
+.hand { font-family: var(--font-hand); font-weight: 700; font-size: 1.32em; line-height: 0.8; letter-spacing: 0; }
