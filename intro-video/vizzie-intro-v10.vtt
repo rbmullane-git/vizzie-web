@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:08.430
+Search for a place. Vizzie lists the government portals that publish data about it, from the city up to national sources.
+
+2
+00:00:11.384 --> 00:00:21.894
+Quick maps are ready-made layers for the place. To go further, search every portal at once, or pick one. Here, Los Angeles County's open data.
+
+3
+00:00:23.144 --> 00:00:31.734
+Open a dataset to preview the table as it was published: 2,344 census tracts, and dozens of columns.
+
+4
+00:00:32.984 --> 00:00:38.684
+Viz-it reads the table and builds a first draft: a shaded map, with a legend.
+
+5
+00:00:39.934 --> 00:00:49.334
+Fill colour sets the column that shades the map. Switch to LEB, life expectancy at birth, and the same tracts tell a different story.
+
+6
+00:00:50.584 --> 00:00:56.994
+Lower the opacity so place names show through, and give the layer a name people will understand.
+
+7
+00:00:58.244 --> 00:01:03.914
+Choose the columns you care about. Here, the HPI quartile, and tree canopy.
+
+8
+00:01:04.414 --> 00:01:09.694
+Charts are offered as answers to questions, each with a preview. Pick one.
+
+9
+00:01:12.908 --> 00:01:20.868
+Rename it, so the title says what it shows. Tracts in the healthiest quarter have about twice the tree canopy of the least healthy.
+
+10
+00:01:22.118 --> 00:01:29.568
+Circle what you want people to notice. Here, South LA, where tracts average about 77 years.
+
+11
+00:01:32.062 --> 00:01:40.132
+Add a note, then mark the comparison. On the Westside, about 12 miles away, tracts average about 84.
+
+12
+00:01:41.382 --> 00:01:48.222
+Frames save views for a presentation. Each one keeps the map view, and you choose what comes with it.
+
+13
+00:01:49.472 --> 00:01:56.692
+Press Present, and your frames become a slideshow. Step through with the arrow keys, and press Escape to finish.
+
+14
+00:01:57.942 --> 00:02:07.012
+To share the live map, publish an interactive link. Anyone with the link can explore the map, its charts and legend, without an account.
+
+15
+00:02:07.514 --> 00:02:14.254
+Tick As frames to publish your presentation instead. Viewers step through your story, frame by frame.
