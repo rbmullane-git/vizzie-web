@@ -1,5 +1,6 @@
 /* Hallmark · homepage sections; tokens, base and chrome are in /css/site.css */
-/* Hallmark · waive 80 · sketch-field.svg holds pen marks copied from the studio's sketch layer (rings, an arrow, a note card) · they depict the product's own drawing tool at the user's request, not an object or a scene */
+/* Hallmark · waive 38iii · rings around Connect, Explore, Share and 7 in 10, in the brand magenta · the user asked for the studio's sketch rings and notes on the stage titles; they are the product's own annotation marks */
+/* Hallmark · waive 80 · sketch-field.svg and the rings are pen marks copied from the studio's sketch layer (rings, arrows) · they depict the product's own drawing tool at the user's request, not an object or a scene */
 /* Hallmark · waive 47c · a pale page texture of sketch marks behind the homepage · the user asked for a graphic background that references the sketch tool's drawing */
 /* Hallmark · waive 79 · the film caption under the hero video ends at y 765, 135px above the fold · the sentence and the open-presentation link sit under the film, below the text column the render reads */
 /* Hallmark · waive 44c · the hero video and its caption run from y 206 to y 765, centred in the screen · the text column ends at 704 but the film column carries the hero below it */
@@ -191,7 +192,38 @@ dialog.learn::backdrop { background: var(--scrim); }
 .data .stat-line { margin-top: var(--space-2xl); }
 .data .portals { margin-top: var(--space-2xl); }
 
-/* ---------- Sketch field: pale grey pen marks in the manner of the studio's sketch
-   layer (rings, arrows, a note card, a dashed catchment), as the homepage's texture. */
+/* ---------- Sketch marks: the studio's own sketch layer, drawn on the page ----------
+   A freehand ring (magenta pen, round caps) around a word, and a note card: square
+   corners, magenta, white text, a narrow tail from the corner facing what it labels.
+   Drawn by default; with script they draw on once as they come into view. */
 body.home { background-image: url(/css/sketch-field.svg); background-repeat: repeat-y; background-position: top center; background-size: 1440px auto; }
-@media (max-width: 40rem) { body.home { background-size: 900px auto; } }
+.ring-word { position: relative; display: inline-block; white-space: nowrap; }
+.sketch-ring { position: absolute; left: -0.22em; top: -0.16em; width: calc(100% + 0.46em); height: calc(100% + 0.36em); overflow: visible; pointer-events: none; }
+.sketch-ring path { fill: none; stroke: var(--color-brand); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.sketch-note { position: absolute; z-index: var(--z-raised); padding: var(--space-xs) var(--space-sm); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-md)/1.2 var(--font-body); letter-spacing: 0; white-space: nowrap; pointer-events: none; }
+.sketch-note::after { content: ""; position: absolute; top: calc(100% - 14px); width: 38px; height: 44px; background: inherit; }
+.tail-bl::after { left: -24px; clip-path: polygon(38px 14px, 0 44px, 24px 0); }
+.tail-br::after { right: -24px; clip-path: polygon(0 14px, 38px 44px, 14px 0); }
+.stage-head .sketch-note { left: calc(100% + 0.2em); bottom: calc(100% + 0.25em); font-size: var(--text-md); }
+.stage-head { padding-top: var(--space-2xl); }
+.who-figure .ring-word { font-size: var(--text-display); }
+.film { position: relative; }
+.film .sketch-note { top: calc(-1 * var(--space-xl)); left: calc(-1 * var(--space-lg)); }
+.film .sketch-note::after { top: calc(100% - 14px); }
+.js-sketch .sketched .sketch-ring path { transition: stroke-dashoffset 900ms var(--ease-out); }
+.js-sketch .sketched .sketch-note { transition: opacity var(--dur-short) var(--ease-out) 650ms, transform var(--dur-short) var(--ease-out) 650ms; }
+.js-sketch .sketched:not(.is-drawn) .sketch-ring path { stroke-dashoffset: 1; }
+.js-sketch .sketched:not(.is-drawn) .sketch-note { opacity: 0; transform: translateY(6px); }
+@keyframes note-in { from { opacity: 0; transform: translateY(6px); } }
+.film .sketch-note { animation: note-in var(--dur-long) var(--ease-out) 600ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .js-sketch .sketched .sketch-ring path, .js-sketch .sketched .sketch-note { transition: none; }
+  .film .sketch-note { animation: none; }
+}
+@media (max-width: 40rem) {
+  body.home { background-size: 900px auto; }
+  .stage-head .sketch-note { left: 30%; font-size: var(--text-sm); }
+  .film .sketch-note { left: var(--space-xs); }
+}
+.who-figure .ring-word { display: inline-block; margin-top: 0; max-width: none; color: inherit; font-variant-numeric: tabular-nums; }
+.who-figure b + span { margin-top: var(--space-lg); }
