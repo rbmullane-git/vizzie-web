@@ -262,3 +262,6 @@ body.home { background-image: url(/css/sketch-field.svg); background-repeat: rep
 .js-sketch .flow-icon.sketched .sketch-icon path { transition: stroke-dashoffset 800ms var(--ease-out); }
 .js-sketch .flow-icon.sketched:not(.is-drawn) .sketch-icon path { stroke-dashoffset: 1; }
 @media (prefers-reduced-motion: reduce) { .js-sketch .flow-icon.sketched .sketch-icon path { transition: none; } }
+/* A magenta pen arrow in the indent, pointing at the hand-written word */
+.hand { position: relative; }
+.hand::before { content: ""; position: absolute; left: -0.7em; top: 0.1em; width: 0.66em; height: 0.5em; background: url(/css/arrow-hand.svg) center / contain no-repeat; }
