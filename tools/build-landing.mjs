@@ -75,9 +75,9 @@ const VARIANTS = [
   {
     slug: 'variant-a',
     label: 'stem-led',
-    // The line live on the homepage since 2 Sep, per the 3 Sep tagline decision.
-    h1: `Unlocking the power of public data <br /><span class="accent">for better cities</span>`,
-    title: 'Vizzie — Unlocking the power of public data for better cities',
+    // The homepage line, locked 8 Dec 2026 (replaced the 3 Sep "Unlocking the power of public data" stem).
+    h1: `Data-driven storytelling <br /><span class="accent">for better cities</span>`,
+    title: 'Vizzie — Data-driven storytelling for better cities',
     description:
       "Map and analyse the world's open data in your browser. Nothing to download, no GIS specialist required.",
   },
