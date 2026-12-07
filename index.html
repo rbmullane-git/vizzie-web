@@ -48,7 +48,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://www.vizzie.org/#app","name":"Vizzie","url":"https://www.vizzie.org/","description":"Vizzie is a mapping and analytics studio connected to the world's open data: 298 open-data portals (national, city and international catalogues) across 48 countries and regions. There's nothing to download, and you don't need a GIS specialist to build beautiful maps, charts, and data stories.","applicationCategory":"Data visualisation and mapping","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"screenshot":"https://www.vizzie.org/og-vancouver-street-trees-v4.png","sameAs":["https://www.wikidata.org/wiki/Q141926724"],"publisher":{"@id":"https://www.vizzie.org/#org"}},{"@type":"Organization","@id":"https://www.vizzie.org/#org","name":"Vizzie","legalName":"Vizzie Trading Pty Ltd","url":"https://www.vizzie.org/","logo":"https://www.vizzie.org/favicon.svg","sameAs":["https://www.instagram.com/vizzie_org/","https://www.youtube.com/@Vizzie_org","https://github.com/Vizzie-org","https://www.crunchbase.com/organization/vizzie"]},{"@type":"WebSite","@id":"https://www.vizzie.org/#website","name":"Vizzie","url":"https://www.vizzie.org/"}]}</script>
     <!-- jsonld:end -->
     <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/vizzie-intro-poster-v7.jpg" as="image" fetchpriority="high" />
+    <link rel="preload" href="/vizzie-intro-poster-v8.jpg" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="/css/site.css" />
     <link rel="stylesheet" href="/css/home.css" />
     <script>
@@ -102,13 +102,14 @@
           </div>
           <figure class="film">
             <span class="sketch-note tail-br" aria-hidden="true">Made in Vizzie</span>
-            <!-- The intro video (the same one the app opens on a new project). Muted so the
-                 browser lets it autoplay; the captions are in the picture. -->
+            <!-- The intro film: Video Tutorials 1 to 6 (R2 tutorials/v3) joined into one
+                 project, Los Angeles County. Muted so the browser lets it autoplay; the
+                 captions are in the picture, and in the same-origin VTT. -->
             <video
               id="intro-video"
               class="shot"
-              src="https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/vizzie-intro-v7.mp4"
-              poster="/vizzie-intro-poster-v7.jpg"
+              src="https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/vizzie-intro-v9.mp4"
+              poster="/vizzie-intro-poster-v8.jpg"
               width="1920"
               height="1080"
               autoplay
@@ -117,21 +118,18 @@
               playsinline
               controls
               preload="metadata"
-              aria-label="A walkthrough of Vizzie: searching Sydney, adding the ABS regional population table from the Digital Atlas of Australia, joining it to SA2 boundaries, styling the map, switching the basemap to satellite imagery, adding a chart, sketching on the map, saving frames, presenting and publishing a link"
+              aria-label="A walkthrough of one Vizzie project, from the Video Tutorials: searching Los Angeles, adding the Healthy Places Index from Los Angeles County&#39;s open data, mapping life expectancy by census tract, charting tree canopy by index quartile, circling and labelling South LA and the Westside, saving frames, presenting and publishing a link"
             >
-              <track kind="captions" src="/intro-video/vizzie-intro-v7.vtt" srclang="en" label="English" />
+              <track kind="captions" src="/intro-video/vizzie-intro-v9.vtt" srclang="en" label="English" />
             </video>
             <figcaption>
-              <span id="intro-sub">Search Sydney, open the ABS regional population table from the Digital Atlas of Australia, join it to SA2 boundaries, style the map, switch the basemap to satellite imagery, add a chart, sketch on it, save frames and publish the presentation as a link.</span>
-              <span id="intro-cta"><a class="textlink" data-app="/#view=tc750bdc9a97c4f0dbb8d0f67e57b03e3">Open this presentation</a> in Vizzie, no sign-up needed.</span>
+              <span id="intro-sub">One project from start to finish, from our Video Tutorials: find Los Angeles County’s Healthy Places Index, map life expectancy by tract, chart tree canopy by index quartile, circle what matters, then present it and publish a link.</span>
             </figcaption>
           </figure>
           <script>
-            // Visitors in the US and Canada get the Los Angeles cut (California's housing
-            // element progress reports), as the app does: by timezone, or by the browser's
-            // locale when there is no timezone. Its presentation isn't hosted, so the
-            // open-it link goes. The same visitors see tree canopy in Quick maps in place
-            // of planning constraints, through the visitor-na class on <html>.
+            // Visitors in the US and Canada see tree canopy in Quick maps in place of
+            // planning constraints, through the visitor-na class on <html>: by timezone,
+            // or by the browser's locale when there is no timezone.
             (function () {
               var tz = '', lang = '';
               try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
@@ -141,13 +139,6 @@
               var isNA = tz ? na.test(tz) : region === 'US' || region === 'CA';
               if (!isNA) return;
               document.documentElement.classList.add('visitor-na');
-              var v = document.getElementById('intro-video');
-              v.src = 'https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/vizzie-intro-us-v2.mp4';
-              v.poster = '/vizzie-intro-poster-us-v2.jpg';
-              v.setAttribute('aria-label', "A walkthrough of Vizzie: searching Los Angeles, opening California's housing element progress reports from data.ca.gov, narrowing them to Los Angeles County in 2025, mapping the applications as a heatmap and as points, switching the basemap to satellite imagery, adding a chart, sketching on the map, saving frames, presenting and publishing a link");
-              v.querySelector('track').src = '/intro-video/vizzie-intro-us-v2.vtt';
-              document.getElementById('intro-sub').textContent = "Search Los Angeles, open California’s housing element progress reports from data.ca.gov, narrow 358,000 applications to Los Angeles County in 2025, map them as a heatmap and as points, switch the basemap to satellite imagery, add a chart, sketch on it, save frames and publish the presentation as a link.";
-              document.getElementById('intro-cta').style.display = 'none';
             })();
           </script>
         </div>
@@ -506,6 +497,24 @@
             <a class="btn" data-app="/#signup">Try Quick maps free</a>
             <p>Search any place and see what’s there.</p>
           </div>
+
+          <!-- Explore with an AI assistant: the MCP server (api.vizzie.org/mcp) behind the
+               studio's Connect AI menu. Example requests are the API page's own. -->
+          <div class="assist" id="ai-assistants">
+            <div class="assist-text">
+              <h3>Or ask your AI assistant</h3>
+              <p>Add Vizzie to Claude, ChatGPT or Gemini and ask for a map in your own words. The assistant searches the open data, makes the map and answers with a Vizzie link that opens it.</p>
+              <p>With the project open in Vizzie beside the chat, its changes appear there as it works, and Undo takes them back.</p>
+              <p class="assist-small">Searching and making maps need no sign-in; saving a map needs a free account. Each assistant decides which of its plans can add a connector.</p>
+              <a class="btn btn--quiet" href="/api/">How to connect an assistant</a>
+            </div>
+            <ul class="asks" aria-label="Things to ask an assistant connected to Vizzie">
+              <li><q>Map median weekly rent by SA2 in Ballarat, Victoria</q><span>A census map</span></li>
+              <li><q>Find street tree data for Fitzroy, Victoria</q><span>Open datasets, each with its licence</span></li>
+              <li><q>Show everywhere within a 15-minute walk of Flinders Street Station</q><span>A walking catchment</span></li>
+              <li><q>Here’s a CSV of tract values for Seattle, map it</q><span>Your table on census tracts</span></li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -523,7 +532,7 @@
             </p>
           </div>
           <a class="ex-lead card example" data-app="/#example=vancouver-street-trees">
-            <img class="ex-img" src="/examples/vancouver-street-trees.webp" width="1660" height="1452" alt="" loading="lazy" />
+            <img class="ex-img" src="/examples/vancouver-street-trees.webp" width="1680" height="1470" alt="" loading="lazy" />
             <div class="ex-text">
               <h3>Street trees</h3>
               <span class="place">Vancouver</span>
@@ -668,7 +677,7 @@
       </div>
       <div class="lbody">
         <div>
-          <video id="learn-video" controls playsinline preload="none" poster="https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/tutorials/v2/vizzie-tutorial-1-find-data.jpg"></video>
+          <video id="learn-video" controls playsinline preload="none" poster="https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/tutorials/v3/vizzie-tutorial-1-find-data.jpg"></video>
           <p class="lnow" id="learn-now"></p>
         </div>
         <ol id="learn-list"></ol>
@@ -676,14 +685,14 @@
     </dialog>
     <script>
       (function () {
-        var BASE = "https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/tutorials/v2/";
+        var BASE = "https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/tutorials/v3/";
         var TUTORIALS = [
           { slug: "1-find-data", title: "Find data", length: "1:10", about: "Search a place, pick a portal and add a dataset to your project." },
           { slug: "2-make-a-map", title: "Make a map", length: "1:10", about: "Viz-it, then style the layer: column, colours, segments, opacity and basemap." },
           { slug: "3-add-charts", title: "Add charts", length: "0:51", about: "Pick columns, choose a chart, rename it and filter it to the map view." },
-          { slug: "4-sketch-and-notes", title: "Sketch and add notes", length: "0:53", about: "Circles and notes, kept on their own sketch layer." },
-          { slug: "5-present-with-frames", title: "Present with frames", length: "0:58", about: "Save views as frames, choose what each shows, reorder and present." },
-          { slug: "6-export-and-publish", title: "Export and publish", length: "0:48", about: "Download a picture, or publish a live map or a presentation as a link." },
+          { slug: "4-sketch-and-notes", title: "Sketch and add notes", length: "0:53", about: "Circle an area and label it, on its own sketch layer." },
+          { slug: "5-present-with-frames", title: "Present with frames", length: "0:57", about: "Save views as frames, choose what each shows, reorder and present." },
+          { slug: "6-export-and-publish", title: "Export and publish", length: "0:49", about: "Download a picture, or publish a live map or a presentation as a link." },
           { slug: "7-quick-maps-planning", title: "Quick maps: planning", length: "1:12", about: "Parcels, land use, zoning, transit stops and planning applications for a place." },
           { slug: "8-quick-maps-natural-systems-and-hazards", title: "Quick maps: natural systems and hazards", length: "1:14", about: "Shading, contours, waterways and parks; wildfire, flood, sea level rise and risk scores." },
           { slug: "9-quick-maps-census", title: "Quick maps: census", length: "1:03", about: "Census topics with a chart each, health and environment measures, and change over time." },
