@@ -193,21 +193,17 @@ function render(v) {
       /* Landing-page-only additions. The design system comes from styleBlock so
          these pages look like the product, not like an ad. */
       .accent { color: inherit; } /* was a magenta line in the h1: an AI-template tell */
-      .lp-hero { padding: 72px 0 56px; }
-      .lp-hero h1 { max-width: 900px; }
-      .lp-hero .lead { margin-top: 20px; }
-      .lp-hero .cta-row { margin-top: 28px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
-      .lp-note { margin-top: 18px; font-size: 14px; color: var(--faint); }
-      .lp-note b { color: var(--muted); }
-      .lp-shot { width: 100%; height: auto; margin-top: 44px; border-radius: 4px; }
-      .lp-proof { padding: 72px 0; }
+      .lp-hero { padding-block: var(--space-3xl) var(--space-2xl); }
+      .lp-hero h1 { max-width: 22ch; }
+      .lp-note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+      .lp-note b { color: var(--color-ink-2); }
+      .lp-shot { width: 100%; height: auto; margin-top: var(--space-2xl); border-radius: var(--radius-card); }
+      .lp-proof { padding-block: var(--space-2xl); }
       /* The three points read as prose, one column, not three equal cards */
-      .lp-point { font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 760px; }
-      .lp-point + .lp-point { margin-top: 18px; }
-      .lp-point b { color: var(--text); }
-      .lp-final { padding: 72px 0; }
-      .lp-final h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.015em; }
-      .lp-final .cta-row { margin-top: 24px; display: flex; align-items: center; gap: 20px; }
+      .lp-point { font-size: var(--text-lg); line-height: 1.6; color: var(--color-ink-2); max-width: 62ch; }
+      .lp-point + .lp-point { margin-top: var(--space-md); }
+      .lp-point b { color: var(--color-ink); }
+      .lp-final { padding-block: var(--space-3xl); }
     </style>
     ${analyticsBlock()}
     ${googleAdsBlock()}
@@ -215,17 +211,17 @@ function render(v) {
   <body>
     <!-- Deliberately minimal: brand and one action. A landing page with the full
          site nav leaks the traffic you just paid for. -->
-    <header class="site">
-      <div class="wrap">
-        <span class="brand" style="display:flex;align-items:center;gap:8px">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <polygon points="12,2 22,7 12,12 2,7" fill="#D32B96" />
-            <polyline points="2,12 12,17 22,12" stroke="#D32B96" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".65" />
-            <polyline points="2,17 12,22 22,17" stroke="#D32B96" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".4" />
+    <header class="nav site">
+      <div class="container">
+        <span class="wordmark">
+          <svg class="mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+            <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span class="word">Vizzie</span><span class="beta">beta</span>
         </span>
-        <a class="btn" data-app="/#signup">${esc(SHARED.primaryCta)}</a>
+        <a class="btn btn--small" data-app="/#signup">${esc(SHARED.primaryCta)}</a>
       </div>
     </header>
 

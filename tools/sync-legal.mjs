@@ -28,6 +28,17 @@
  * rather than remembered. `--check` compares against the injected form, so CI
  * still catches real drift.
  *
+ * Since the December 2026 redesign the web copies also wear the site's chrome,
+ * injected the same way: the shared stylesheet (/css/site.css) and a small
+ * override block placed after the page's own inline <style> so they win, the
+ * shared header after <body>, and the shared footer plus the data-app link
+ * resolver before </body>. The chrome comes from render-portal.mjs, where the
+ * generated pages take it from too, so a change there shows up here as drift
+ * on the next `--check`. The app copies keep their own look: the app host has
+ * no /css/site.css. The override block maps the pages' inline colours and
+ * sizes onto the site tokens and hides their own "VIZZIE beta" line, which the
+ * shared header replaces. No prose is touched.
+ *
  * Usage:
  *   node sync-legal.mjs          # copy, report what changed
  *   node sync-legal.mjs --check  # exit 1 if out of sync (for CI), copy nothing
@@ -35,6 +46,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { styleBlock, headerBlock, footerBlock, appScript } from './render-portal.mjs';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const WEB = join(__dir, '..');
@@ -51,13 +63,52 @@ const check = process.argv.includes('--check');
  */
 const WEB_ONLY_HEAD = '    <script src="/analytics.js" defer></script>';
 
-function forWeb(html, page) {
-  if (html.includes(WEB_ONLY_HEAD.trim())) return html; // already carries it
-  if (!html.includes('\n  </head>')) {
-    console.error(`no </head> to inject into: ${page}`);
+/**
+ * The site's look, for www only. The pages' inline <style> sets its own hex
+ * colours, a system font, a 760px centred column and an in-page "VIZZIE beta"
+ * header; site.css (loaded after it) takes the base, and this block settles
+ * the rest on the site tokens. Inline rules it doesn't name are harmless.
+ */
+const WEB_ONLY_STYLE = `    <style>
+      /* Web-only, injected by tools/sync-legal.mjs: the legal pages on the site's tokens */
+      :root { --page: var(--color-paper); --surface: var(--color-paper-2); --ink: var(--color-ink); --hair: var(--color-rule); --warn: var(--color-part); }
+      header.nav { display: block; margin: 0; }
+      .wordmark .beta { font-style: normal; }
+      main { max-width: var(--container); margin-inline: auto; padding: var(--space-2xl) var(--gutter) var(--space-3xl); }
+      main > * { max-width: 48rem; }
+      main > header { display: none; }
+      main h1 { margin: 0 0 var(--space-sm); font-size: var(--text-display-s); line-height: 1.04; max-width: 22ch; }
+      main h2 { margin: var(--space-xl) 0 var(--space-xs); font-size: var(--text-xl); line-height: 1.2; letter-spacing: -0.01em; max-width: none; }
+      main h2 .n { margin-right: var(--space-xs); color: var(--color-muted); }
+      main p { margin-block: var(--space-sm); }
+      main li { margin-block: var(--space-2xs); }
+      main ul, main ol { padding-left: var(--space-lg); }
+      main a { color: var(--color-accent-text); text-decoration-color: color-mix(in oklab, var(--color-accent-text) 45%, transparent); text-underline-offset: 0.2em; }
+      main a:hover { text-decoration-color: currentColor; }
+      main hr { margin-block: var(--space-xl); }
+      .note { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); font-size: var(--text-sm); color: var(--color-ink-2); }
+      .callout { margin-block: var(--space-md); padding: var(--space-md) var(--space-lg); border-radius: var(--radius-card); background: color-mix(in oklab, var(--color-part) 8%, var(--color-paper-2)); }
+      .callout .lede { margin: 0 0 var(--space-2xs); font-size: var(--text-sm); letter-spacing: 0; text-transform: none; }
+      main nav.foot { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-xl); padding: 0; border-top: 0; font-size: var(--text-sm); }
+      main nav.foot a { margin-right: 0; }
+    </style>`;
+
+/** Inserts `block` before `anchor` (or after it, with `after`) unless `marker` is already in the page. */
+function inject(html, page, anchor, block, marker, after = false) {
+  if (html.includes(marker)) return html; // already carries it
+  if (!html.includes(anchor)) {
+    console.error(`no ${anchor.trim()} to inject into: ${page}`);
     process.exit(1);
   }
-  return html.replace('\n  </head>', `\n${WEB_ONLY_HEAD}\n  </head>`);
+  return html.replace(anchor, after ? `${anchor}\n${block}` : `\n${block}${anchor}`);
+}
+
+function forWeb(html, page) {
+  html = inject(html, page, '\n  </head>', `    ${styleBlock()}\n${WEB_ONLY_STYLE}`, '/css/site.css');
+  html = inject(html, page, '\n  </head>', WEB_ONLY_HEAD, WEB_ONLY_HEAD.trim());
+  html = inject(html, page, '\n  <body>', `    ${headerBlock()}`, 'class="nav site"', true);
+  html = inject(html, page, '\n  </body>', `    ${footerBlock()}\n    ${appScript()}`, 'class="foot site"');
+  return html;
 }
 
 if (!existsSync(APP_PUBLIC)) {

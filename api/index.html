@@ -18,93 +18,57 @@
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://www.vizzie.org/api/" />
     <meta property="og:site_name" content="Vizzie" />
+    <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
     <style>
-      @font-face { font-family: "Overpass"; font-style: normal; font-weight: 100 900; font-display: swap;
-        src: url("/fonts/overpass-latin.woff2") format("woff2"); }
-      :root {
-        color-scheme: dark;
-        --bg: #0e1116;
-        --panel: #161a21;
-        --card: #1e242d;
-        --line: #272e39;
-        --text: #eef0f4;
-        --muted: #b4bbc6;
-        --faint: #8a93a2;
-        --brand: #d32b96;
-        --brand-text: #d949a5;
-      }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: "Overpass", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-        line-height: 1.6;
-      }
-      .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-      header.site, footer.site { border-bottom: 1px solid var(--line); }
-      footer.site { border-bottom: 0; border-top: 1px solid var(--line); margin-top: 56px; }
-      header.site .wrap, footer.site .wrap {
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 14px 20px;
-      }
-      .brand { display: flex; align-items: center; gap: 8px; color: var(--text); }
-      .brand .word { font-weight: 800; font-size: 19px; letter-spacing: 0.02em; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
-      .brand .beta { font-size: 13px; font-style: italic; color: var(--muted); }
-      .btn {
-        display: inline-block; background: var(--brand); color: #fff;
-        padding: 7px 14px; border-radius: 4px; font-size: 14px; font-weight: 700;
-        text-decoration: none;
-      }
-      .btn.ghost { background: none; color: var(--text); padding-left: 4px; padding-right: 4px; }
-      main { padding: 40px 0 10px; }
-      h1 { font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
-      h2 { font-size: 21px; font-weight: 700; margin: 40px 0 10px; }
-      p { margin: 12px 0; color: var(--text); }
-      p.sub, li { color: var(--muted); }
-      ul { margin: 10px 0 10px 22px; }
-      a { color: var(--brand-text); }
-      code, .ex code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.92em; background: var(--card); border-radius: 5px; padding: 1px 5px;
-      }
-      table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14.5px; }
-      th, td { text-align: left; padding: 8px 10px; border: 1px solid var(--line); vertical-align: top; }
-      th { background: var(--panel); font-weight: 600; }
-      td code { white-space: nowrap; }
-      .ex {
-        display: block; background: var(--panel); border: 1px solid var(--line);
-        border-radius: 4px; padding: 10px 12px; margin: 8px 0; text-decoration: none;
-        overflow-wrap: anywhere;
-      }
-      .ex .what { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
-      footer .copy, footer a { color: var(--muted); font-size: 13.5px; }
-      footer .links { display: flex; gap: 14px; }
-      pre {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
-        background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
-        padding: 12px 14px; margin: 10px 0; overflow-x: auto; color: var(--muted); line-height: 1.5;
+      /* Page-specific: a reference page (prose, tables, link and code examples) on the site's tokens */
+      .doc { --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; padding-block: var(--space-2xl) var(--space-3xl); }
+      .doc-body > * { max-width: 54rem; }
+      .doc-body h1 { font-size: var(--text-display-s); line-height: 1.04; max-width: 22ch; }
+      .doc-body h2 { margin: var(--space-2xl) 0 var(--space-sm); font-size: var(--text-2xl); line-height: 1.15; max-width: none; }
+      .doc-body p { margin-block: var(--space-sm); }
+      .doc-body h1 + p { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
+      .doc-body ul { margin-block: var(--space-sm); padding-left: var(--space-lg); }
+      .doc-body li { margin-block: var(--space-2xs); color: var(--color-ink-2); }
+      .doc-body a:not(.ex) { color: var(--color-accent-text); text-decoration-color: color-mix(in oklab, var(--color-accent-text) 45%, transparent); text-underline-offset: 0.2em; }
+      .doc-body a:not(.ex):hover { text-decoration-color: currentColor; }
+      .doc-body strong { color: var(--color-ink); }
+      code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-paper-3); border-radius: calc(var(--radius-input) / 2); padding: var(--space-3xs) var(--space-2xs); }
+      table { border-collapse: collapse; width: 100%; margin-block: var(--space-md); font-size: var(--text-sm); line-height: 1.5; }
+      th, td { text-align: left; vertical-align: top; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-rule); }
+      th { background: var(--color-paper-2); font-weight: 700; }
+      td { color: var(--color-ink-2); }
+      td code { white-space: nowrap; color: var(--color-ink); }
+      .ex { display: block; margin-block: var(--space-xs); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); color: var(--color-accent-text); text-decoration: none; overflow-wrap: anywhere; transition: border-color var(--dur-short) var(--ease-out); }
+      .ex:hover { border-color: var(--color-rule-strong); }
+      .ex .what { display: block; margin-top: var(--space-3xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+      pre { margin-block: var(--space-sm); padding: var(--space-sm) var(--space-md); overflow-x: auto; background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.5; color: var(--color-ink-2); }
+      @media (max-width: 40rem) {
+        table { display: block; overflow-x: auto; }
+        td:not(:first-child) { min-width: 13rem; }
+        th, td { padding: var(--space-xs); }
       }
     </style>
   </head>
   <body>
-    <header class="site">
-      <div class="wrap">
-        <a class="brand" href="/" style="text-decoration: none">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <polygon points="12,2 22,7 12,12 2,7" fill="#D32B96" />
-            <polyline points="2,12 12,17 22,12" stroke="#D32B96" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".65" />
-            <polyline points="2,17 12,22 22,17" stroke="#D32B96" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".4" />
+    <header class="nav site">
+      <div class="container">
+        <a class="wordmark" href="/" aria-label="Vizzie home">
+          <svg class="mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+            <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span class="word">Vizzie</span><span class="beta">beta</span>
         </a>
-        <div style="display: flex; gap: 10px; align-items: center">
-          <a class="btn ghost" data-app="/">Log in</a>
-          <a class="btn" data-app="/#signup">Sign up</a>
-        </div>
+        <nav class="nav-actions" aria-label="Account">
+          <a class="navlink" data-app="/">Log in</a>
+          <a class="btn btn--quiet btn--small" data-app="/#signup">Sign up</a>
+        </nav>
       </div>
     </header>
-    <main>
-      <div class="wrap">
+    <main class="doc">
+      <div class="container doc-body">
         <h1>The Vizzie API and MCP server</h1>
         <p>
           The Vizzie API lets an AI agent or a script find open data for a
@@ -286,20 +250,24 @@
         </p>
       </div>
     </main>
-    <footer class="site">
-      <div class="wrap">
-        <div class="brand">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <polygon points="12,2 22,7 12,12 2,7" fill="#D32B96" />
-            <polyline points="2,12 12,17 22,12" stroke="#8A93A2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-            <polyline points="2,17 12,22 22,17" stroke="#5B6472" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span class="copy">© 2026 Vizzie · Basemap © OpenStreetMap contributors</span>
-        </div>
-        <div class="links">
-          <a href="mailto:hello@vizzie.org">hello@vizzie.org</a>
-          <a href="/terms.html">Terms</a>
-          <a href="/privacy.html">Privacy</a>
+    <footer class="foot site">
+      <div class="container">
+        <div class="foot-row">
+          <div class="legal">
+            <svg class="mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+              <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="copy">© 2026 Vizzie. Basemap © OpenStreetMap contributors.</span>
+          </div>
+          <nav class="foot-links" aria-label="Footer">
+            <a href="/portals/">Open data portals</a>
+            <a href="mailto:hello@vizzie.org">hello@vizzie.org</a>
+            <a href="/terms.html">Terms</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/data-deletion.html">Data deletion</a>
+          </nav>
         </div>
       </div>
     </footer>

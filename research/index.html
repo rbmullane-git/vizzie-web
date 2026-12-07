@@ -5,29 +5,82 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Research task files · Vizzie</title>
     <meta name="robots" content="noindex" />
+    <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
     <style>
-      @font-face { font-family: "Overpass"; font-style: normal; font-weight: 100 900; font-display: swap;
-        src: url("/fonts/overpass-latin.woff2") format("woff2"); }
-
-      body { background:#0e1116; color:#eef0f4; font-family:"Overpass", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; max-width:720px; margin:48px auto; padding:0 20px; line-height:1.6; }
-      a { color:#d949a5; }
-      .sub { color:#8a93a2; font-size:14px; }
+      /* Page-specific: a short list of research files on the site's tokens */
+      .doc { padding-block: var(--space-2xl) var(--space-3xl); }
+      .doc-body > * { max-width: 48rem; }
+      .doc-body h1 { margin-bottom: var(--space-lg); font-size: var(--text-display-s); line-height: 1.04; }
+      .doc-body p { margin-block: var(--space-sm); }
+      .doc-body ul { margin-block: var(--space-lg); padding-left: var(--space-lg); }
+      .doc-body li { margin-block: var(--space-xs); color: var(--color-ink-2); overflow-wrap: anywhere; }
+      .doc-body a { color: var(--color-accent-text); text-decoration-color: color-mix(in oklab, var(--color-accent-text) 45%, transparent); text-underline-offset: 0.2em; }
+      .doc-body a:hover { text-decoration-color: currentColor; }
+      .doc-body .sub { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
     </style>
   </head>
   <body>
-    <h1>Research task files</h1>
-    <p>Small data extracts used in Vizzie's usability research. Each is a census
-    tenure table for one whole region: an area code, a name, and one measure.</p>
-    <ul>
-      <li><a href="/research/au-melbourne-sa2-rent.csv">au-melbourne-sa2-rent.csv</a> — median weekly rent by SA2, inner Melbourne</li>
-      <li><a href="/research/us-california-county-rent.csv">us-california-county-rent.csv</a> — median gross rent by California county</li>
-      <li><a href="/research/uk-london-borough-renting.csv">uk-london-borough-renting.csv</a> — private renting share by London borough</li>
-      <li><a href="/research/ca-province-renting.csv">ca-province-renting.csv</a> — rented share by province and territory (household-weighted from census divisions)</li>
-    </ul>
-    <p class="sub">Sources: Australian Bureau of Statistics, Census 2021 (CC BY 4.0) ·
-    US Census Bureau, American Community Survey (public domain) · Office for National
-    Statistics, Census 2021 (Open Government Licence v3) · Statistics Canada, Census
-    2021 (Statistics Canada Open Licence). Extracts prepared by Vizzie
-    (<a href="https://www.vizzie.org">vizzie.org</a>).</p>
+    <header class="nav site">
+      <div class="container">
+        <a class="wordmark" href="/" aria-label="Vizzie home">
+          <svg class="mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+            <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="word">Vizzie</span><span class="beta">beta</span>
+        </a>
+        <nav class="nav-actions" aria-label="Account">
+          <a class="navlink" data-app="/">Log in</a>
+          <a class="btn btn--quiet btn--small" data-app="/#signup">Sign up</a>
+        </nav>
+      </div>
+    </header>
+    <main class="doc">
+      <div class="container doc-body">
+        <h1>Research task files</h1>
+        <p>Small data extracts used in Vizzie's usability research. Each is a census
+        tenure table for one whole region: an area code, a name, and one measure.</p>
+        <ul>
+          <li><a href="/research/au-melbourne-sa2-rent.csv">au-melbourne-sa2-rent.csv</a> — median weekly rent by SA2, inner Melbourne</li>
+          <li><a href="/research/us-california-county-rent.csv">us-california-county-rent.csv</a> — median gross rent by California county</li>
+          <li><a href="/research/uk-london-borough-renting.csv">uk-london-borough-renting.csv</a> — private renting share by London borough</li>
+          <li><a href="/research/ca-province-renting.csv">ca-province-renting.csv</a> — rented share by province and territory (household-weighted from census divisions)</li>
+        </ul>
+        <p class="sub">Sources: Australian Bureau of Statistics, Census 2021 (CC BY 4.0) ·
+        US Census Bureau, American Community Survey (public domain) · Office for National
+        Statistics, Census 2021 (Open Government Licence v3) · Statistics Canada, Census
+        2021 (Statistics Canada Open Licence). Extracts prepared by Vizzie
+        (<a href="https://www.vizzie.org">vizzie.org</a>).</p>
+          </div>
+        </main>
+        <footer class="foot site">
+          <div class="container">
+            <div class="foot-row">
+              <div class="legal">
+                <svg class="mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+                  <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                  <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="copy">© 2026 Vizzie. Basemap © OpenStreetMap contributors.</span>
+              </div>
+              <nav class="foot-links" aria-label="Footer">
+                <a href="/portals/">Open data portals</a>
+                <a href="mailto:hello@vizzie.org">hello@vizzie.org</a>
+                <a href="/terms.html">Terms</a>
+                <a href="/privacy.html">Privacy</a>
+                <a href="/data-deletion.html">Data deletion</a>
+              </nav>
+            </div>
+      </div>
+    </footer>
+    <script>
+      var APP_URL = "https://app.vizzie.org";
+      document.querySelectorAll("[data-app]").forEach(function (a) {
+        a.setAttribute("href", APP_URL + (a.getAttribute("data-app") || ""));
+      });
+    </script>
   </body>
 </html>

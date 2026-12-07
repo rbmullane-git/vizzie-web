@@ -85,7 +85,7 @@ const groupHtml = GROUPS.map((g) => {
     // Fall back to trimming the registry label's parenthetical, so a portal
     // added without a short name still renders reasonably.
     const name = as || p.name.replace(/\s*\([^)]*\)\s*$/, '');
-    return `            <div class="prow"><span class="pn">${esc(name)}</span><span class="pc">${num(p.count)}</span></div>`;
+    return `              <div class="prow"><span class="pn">${esc(name)}</span><span class="pc">${num(p.count)}</span></div>`;
   }).filter(Boolean);
 
   if (g.rest) {
@@ -93,13 +93,13 @@ const groupHtml = GROUPS.map((g) => {
     const total = (byCountryCode.get(g.rest) || []).length;
     const more = total - shown;
     if (more > 0) {
-      rows.push(`            <div class="prow"><span class="pn" style="color: var(--faint)">…and ${more} more</span><span class="pc"></span></div>`);
+      rows.push(`              <div class="prow more"><span class="pn">…and ${more} more</span><span class="pc"></span></div>`);
     }
   }
   if (g.tail) {
-    rows.push(`            <div class="prow"><span class="pn">${esc(g.tail)}</span><span class="pc"></span></div>`);
+    rows.push(`              <div class="prow"><span class="pn">${esc(g.tail)}</span><span class="pc"></span></div>`);
   }
-  return `          <div class="pgrp"><div class="phdr">${esc(g.heading)}</div>\n${rows.join('\n')}\n          </div>`;
+  return `            <section class="pgrp"><h3>${esc(g.heading)}</h3>\n${rows.join('\n')}\n            </section>`;
 }).join('\n');
 
 if (missing.length) {
@@ -107,19 +107,17 @@ if (missing.length) {
 }
 
 const block = `${BEGIN}
-        <p class="stat-line"><b>${facts.portalCount}</b> open-data portals in <b>${facts.countryCount}</b> countries and regions, with <b>${headline(facts.datasetTotal)}+</b> datasets you can map today.</p>
+          <p class="stat-line"><b>${facts.portalCount}</b> open-data portals in <b>${facts.countryCount}</b> countries and regions, with <b>${headline(facts.datasetTotal)}+</b> datasets you can map today.</p>
 
-        <div class="portals">
+          <div class="portals">
 ${groupHtml}
-        </div>
-        <p class="sub" style="margin-top: 22px; font-size: 15px">
-          …and new portals added regularly. <span style="color: var(--faint)">Counts as at ${longDate(facts.asAt)}, read live from each portal.</span>
-        </p>
-        <div class="cta-row" style="margin-top: 26px">
-          <a class="btn ghost" href="/portals/">Explore all ${facts.portalCount} portals</a>
-          <span class="sub" style="align-self: center; font-size: 15px">Live dataset counts, licences, and top publishers for each.</span>
-        </div>
-        ${END}`;
+          </div>
+          <p class="muted">…and new portals added regularly. Counts as at ${longDate(facts.asAt)}, read live from each portal.</p>
+          <div class="after">
+            <a class="btn btn--quiet" href="/portals/">Explore all ${facts.portalCount} portals</a>
+            <p>Live dataset counts, licences, and top publishers for each.</p>
+          </div>
+          ${END}`;
 
 /**
  * Inline figures in prose outside the band. Marked with `data-fact` so the same

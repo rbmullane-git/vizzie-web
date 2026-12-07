@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vizzie — Unlocking the power of public data</title>
+    <title>Vizzie | Unlocking public data for better cities</title>
     <meta
       name="description"
       content="Vizzie is a mapping and analytics studio connected to the world's open data. There's nothing to download, and you don't need a GIS specialist to build beautiful maps, charts, and data stories."
     />
     <meta name="msvalidate.01" content="9C9407F4C9559E6150EF05107120E03D" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://www.vizzie.org/" />
     <meta property="og:title" content="Vizzie — Unlocking the power of public data" />
     <meta
@@ -48,497 +48,12 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://www.vizzie.org/#app","name":"Vizzie","url":"https://www.vizzie.org/","description":"Vizzie is a mapping and analytics studio connected to the world's open data: 298 open-data portals (national, city and international catalogues) across 48 countries and regions. There's nothing to download, and you don't need a GIS specialist to build beautiful maps, charts, and data stories.","applicationCategory":"Data visualisation and mapping","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"screenshot":"https://www.vizzie.org/og-vancouver-street-trees-v4.png","sameAs":["https://www.wikidata.org/wiki/Q141926724"],"publisher":{"@id":"https://www.vizzie.org/#org"}},{"@type":"Organization","@id":"https://www.vizzie.org/#org","name":"Vizzie","legalName":"Vizzie Trading Pty Ltd","url":"https://www.vizzie.org/","logo":"https://www.vizzie.org/favicon.svg","sameAs":["https://www.instagram.com/vizzie_org/","https://www.youtube.com/@Vizzie_org","https://github.com/Vizzie-org","https://www.crunchbase.com/organization/vizzie"]},{"@type":"WebSite","@id":"https://www.vizzie.org/#website","name":"Vizzie","url":"https://www.vizzie.org/"}]}</script>
     <!-- jsonld:end -->
     <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <style>
-      /* Overpass, from Highway Gothic (the US road-sign letter), self-hosted so no
-         visitor's browser is sent to Google. OFL: /fonts/OFL.txt. Same faces as
-         styleBlock() in tools/render-portal.mjs. */
-      @font-face { font-family: "Overpass"; font-style: normal; font-weight: 100 900; font-display: swap;
-        src: url("/fonts/overpass-latin.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-      @font-face { font-family: "Overpass"; font-style: normal; font-weight: 100 900; font-display: swap;
-        src: url("/fonts/overpass-latin-ext.woff2") format("woff2");
-        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-      @font-face { font-family: "Overpass"; font-style: italic; font-weight: 100 900; font-display: swap;
-        src: url("/fonts/overpass-italic-latin.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-
-      /* ---------------------------------------------------------------
-         Tokens. Same palette as the live site; magenta is now reserved
-         for the action (filled buttons) and the three Vizzie verbs.
-         Neutrals are tinted a touch toward the brand hue so the greys
-         sit with the magenta rather than beside it.
-         --------------------------------------------------------------- */
-      :root {
-        color-scheme: dark;
-        --bg: #0e1116;
-        --panel: #141820;
-        --card: #1c222b;
-        --line: #262d38;
-        --line-strong: #363f4d;
-        --text: #eef0f4;
-        --muted: #b6bcc8;
-        --faint: #8d95a4;
-        --brand: #d32b96;
-        --brand-btn: #c2228a;              /* white text 5.4:1 */
-        --brand-hover: #ad1c7b;
-        --brand-text: #e057ae;            /* 5.2:1 on --bg */
-        --brand-soft: rgba(211, 43, 150, 0.14);
-        --brand-line: rgba(224, 87, 174, 0.55);
-
-        --step--1: 0.875rem;              /* 14 */
-        --step-0: 1.0625rem;              /* 17 body */
-        --step-1: 1.25rem;                /* 20 */
-        --step-2: 1.5rem;                 /* 24 */
-        --step-3: clamp(1.75rem, 1.2rem + 1.9vw, 2.625rem);   /* 28 → 42 section heads */
-        --step-4: clamp(2.375rem, 1.4rem + 3.6vw, 4.25rem);   /* 38 → 68 hero */
-
-        --space-section: clamp(72px, 7.5vw, 112px);
-        --radius: 6px;
-        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: "Overpass", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-        font-size: var(--step-0);
-        -webkit-font-smoothing: antialiased;
-        line-height: 1.55;
-        font-feature-settings: "kern", "liga";
-      }
-      button { font-family: inherit; }
-      a { color: inherit; }
-      img, video { max-width: 100%; }
-
-      /* Browser surfaces carry the palette too */
-      ::selection { background: rgba(211, 43, 150, 0.45); color: #fff; }
-      :focus-visible { outline: 2px solid var(--brand-text); outline-offset: 3px; border-radius: 3px; }
-      html { scrollbar-color: var(--line-strong) var(--bg); }
-      ::-webkit-scrollbar { width: 12px; height: 12px; }
-      ::-webkit-scrollbar-track { background: var(--bg); }
-      ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 6px; border: 3px solid var(--bg); }
-
-      /* Vizzie's own dark basemap, one city per visit (see script). Fixed so any
-         page length gets the same quiet backdrop. */
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -2;
-        background: var(--bg-map, url("/bg-basemap-dark.webp")) center / cover no-repeat;
-      }
-
-      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
-
-      /* ---------------- Header ---------------- */
-      header.site {
-        position: sticky; top: 0; z-index: 20;
-        background: rgba(14, 17, 22, 0.96);
-        border-bottom: 1px solid var(--line);
-      }
-      header.site .wrap {
-        display: flex; align-items: center; justify-content: space-between;
-        height: 68px;
-      }
-      header.site .wrap > div { gap: 6px !important; }
-      .brand { display: flex; align-items: center; gap: 10px; }
-      .brand .word {
-        font-size: 23px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand-text);
-        /* The wordmark keeps the logo files' face (brand/*.svg), not the page's */
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      }
-      .brand .beta {
-        font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-        color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px;
-        padding: 2px 8px 1px; line-height: 1.4; align-self: center;
-      }
-
-      /* Buttons: one filled action, one outlined secondary, plain text links */
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        min-height: 44px; background: var(--brand-btn); color: #fff; border: 1px solid var(--brand-btn);
-        font-weight: 700; font-size: 15px; line-height: 1; padding: 13px 22px 11px; border-radius: var(--radius);
-        text-decoration: none; cursor: pointer;
-        box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, 0 2px 6px rgba(0,0,0,0.35);
-        transition: background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
-      }
-      .btn:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
-      .btn:active { transform: translateY(1px); }
-      .btn.ghost {
-        background: transparent; color: var(--text); border-color: var(--line-strong); box-shadow: none;
-      }
-      .btn.ghost:hover { background: #1f252e; border-color: #4a5463; }
-      /* In the header the secondary actions are plain text, so Sign up is the one button */
-      header.site .btn.ghost { border-color: transparent; padding-left: 12px; padding-right: 12px; }
-      header.site .btn.ghost:hover { background: #1f252e; border-color: transparent; }
-      header.site .btn { white-space: nowrap; min-height: 40px; padding: 11px 16px 9px; font-size: 14.5px; }
-
-      /* Video Tutorials: the tutorial player, opened from the header */
-      .btn.learn { color: var(--text); }
-      .btn.learn .short { display: none; }
-      dialog.learn {
-        width: min(1080px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
-        margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: 10px;
-        background: var(--panel); color: var(--text); overflow: hidden;
-        box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8);
-      }
-      dialog.learn::backdrop { background: rgba(5, 6, 9, 0.78); }
-      .learn .lhead {
-        display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-        padding: 16px 20px; border-bottom: 1px solid var(--line);
-      }
-      .learn .lhead h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
-      .learn .lhead p { font-size: 14px; color: var(--muted); margin-top: 2px; }
-      .learn .lclose {
-        background: none; border: 0; color: var(--muted); font-size: 26px; line-height: 1;
-        width: 40px; height: 40px; border-radius: var(--radius); cursor: pointer; align-self: center;
-      }
-      .learn .lclose:hover { background: var(--card); color: var(--text); }
-      .learn .lbody { display: grid; grid-template-columns: 1fr 320px; min-height: 0; }
-      .learn video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-      .learn .lnow { padding: 14px 20px 18px; font-size: 15px; color: var(--muted); }
-      .learn .lnow b { color: var(--text); }
-      .learn ol { list-style: none; border-left: 1px solid var(--line); overflow-y: auto; max-height: calc(100vh - 120px); }
-      .learn li button {
-        display: flex; gap: 12px; align-items: center; width: 100%; padding: 12px 14px;
-        background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text);
-        text-align: left; cursor: pointer; font-family: inherit;
-      }
-      .learn li button:hover { background: var(--card); }
-      .learn li button[aria-current="true"] { background: var(--brand-soft); }
-      .learn li img { width: 108px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); flex: none; }
-      .learn li .t { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
-      .learn li .d { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-      @media (max-width: 820px) {
-        .learn .lbody { grid-template-columns: 1fr; }
-        .learn ol { border-left: 0; border-top: 1px solid var(--line); max-height: 40vh; }
-      }
-      /* Three buttons and the wordmark have to share 390px */
-      @media (max-width: 480px) {
-        header.site .wrap { height: 60px; }
-        header.site .wrap > div { gap: 2px !important; }
-        header.site .btn { font-size: 14px; padding: 10px 10px 8px; min-height: 40px; }
-        header.site .btn:not(.ghost) { padding-left: 14px; padding-right: 14px; }
-        header.site .brand { gap: 7px; }
-        header.site .brand svg { width: 24px; height: 24px; }
-        header.site .brand .word { font-size: 20px; }
-        .btn.learn .full { display: none; }
-        .btn.learn .short { display: inline; }
-      }
-
-      /* ---------------- Type ---------------- */
-      section { padding: var(--space-section) 0 calc(var(--space-section) * 0.55); }
-      h1 {
-        font-size: var(--step-4); font-weight: 750; letter-spacing: -0.032em; line-height: 1.02;
-        max-width: 15ch; text-wrap: balance;
-      }
-      h1 br { display: none; }
-      h2 {
-        font-size: var(--step-3); font-weight: 750; letter-spacing: -0.025em; line-height: 1.1;
-        max-width: 22ch; text-wrap: balance;
-      }
-      h3 { text-wrap: balance; }
-      .lead { font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem); line-height: 1.55; color: var(--muted); max-width: 36em; margin-top: 26px; text-wrap: pretty; }
-      .sub { font-size: var(--step-0); color: var(--muted); max-width: 40em; text-wrap: pretty; }
-      .sub a, .cap a, .final a, #mission a {
-        color: var(--text); text-decoration: underline; text-decoration-color: var(--brand-line);
-        text-decoration-thickness: 1.5px; text-underline-offset: 4px;
-        transition: text-decoration-color 0.2s var(--ease-out);
-      }
-      .sub a:hover, .cap a:hover, .final a:hover, #mission a:hover { text-decoration-color: var(--brand-text); }
-
-      /* Section heads sit on a hairline, so each section has a clear start */
-      #who .wrap, #how .wrap, #quick-maps .wrap, section.data .wrap, #examples .wrap, #mission .wrap { position: relative; }
-      #how .wrap::before, #quick-maps .wrap::before, section.data .wrap::before, #examples .wrap::before, #mission .wrap::before {
-        content: ""; display: block; height: 1px; background: var(--line); margin-bottom: clamp(40px, 4.5vw, 56px);
-      }
-
-      /* The one small label on the page (Our Mission, kept at Rich's request) */
-      .kicker { font-size: 16px; font-weight: 700; color: var(--brand-text); margin-bottom: 10px; }
-
-      /* ---------------- Hero ---------------- */
-      .hero { position: relative; padding: clamp(64px, 8vw, 112px) 0 clamp(56px, 6vw, 88px); isolation: isolate; }
-      /* The basemap comes up to full strength behind the headline, then fades
-         back into the page: the product's own map is the first thing you see. */
-      .hero::before {
-        content: ""; position: absolute; inset: 0 0 -10% 0; z-index: -1;
-        background: var(--bg-map, url("/bg-basemap-dark.webp")) center 30% / cover no-repeat;
-        filter: brightness(2.1) saturate(1.1);
-        -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 78%);
-                mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 78%);
-        opacity: 0.85;
-      }
-      .hero::after {
-        content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-        background: radial-gradient(70% 60% at 22% 30%, rgba(14,17,22,0.88), rgba(14,17,22,0.35) 70%, transparent);
-      }
-      .hero .cta-row { margin-top: 36px; display: flex; gap: 14px 28px; flex-wrap: wrap; align-items: center; }
-      .hero .cta-row .btn { min-height: 52px; padding: 16px 28px 14px; font-size: 16.5px; }
-      .hero .cta-row .alt {
-        font-weight: 650; font-size: 16.5px; text-decoration: underline; text-underline-offset: 6px;
-        text-decoration-thickness: 1.5px; text-decoration-color: var(--brand-line);
-        padding: 10px 0; transition: text-decoration-color 0.2s var(--ease-out);
-      }
-      .hero .cta-row .alt::after { content: " →"; }
-      .hero .cta-row .alt:hover { text-decoration-color: var(--brand-text); }
-      .hero .note {
-        margin-top: 22px; font-size: 14.5px; color: var(--muted);
-      }
-      .hero .note b { color: var(--text); font-weight: 700; }
-      .hero .note b::before {
-        content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-        background: #4ad991; margin-right: 8px; transform: translateY(-1px);
-      }
-      .hero-media { margin-top: clamp(48px, 6vw, 72px); }
-      .hero-media .shot {
-        border-radius: 10px; border: 1px solid var(--line-strong);
-        box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 40px 90px -30px rgba(0,0,0,0.9);
-      }
-      .hero-media .cap { margin-top: 18px; font-size: 15px; color: var(--muted); max-width: 52em; line-height: 1.55; }
-      .hero-media #intro-cta { margin-top: 8px; }
-      .hero-media .cap a { font-weight: 650; }
-
-      /* Grids */
-      .grid { display: grid; gap: 24px; margin-top: 40px; }
-      .g3 { grid-template-columns: repeat(3, 1fr); }
-      .card h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; line-height: 1.25; }
-      .card p { font-size: 15.5px; color: var(--muted); line-height: 1.5; }
-
-      /* ---------------- Who is Vizzie for ---------------- */
-      #who { padding: clamp(56px, 6vw, 88px) 0 var(--space-section); }
-      #who .who-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
-      #who .who-grid > div:first-child { position: sticky; top: 104px; }
-      #who .who-stat { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line-strong); max-width: 30em; }
-      #who .who-stat b {
-        display: block; font-size: clamp(3.25rem, 2.4rem + 3vw, 4.75rem); font-weight: 750; color: var(--text);
-        line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: lining-nums;
-      }
-      #who .who-stat span { display: block; margin-top: 12px; font-size: 16px; color: var(--muted); }
-      #who .who-list { list-style: none; margin: 0; padding: 0; counter-reset: none; }
-      #who .who-list li {
-        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px;
-        padding: 18px 0 16px; border-top: 1px solid var(--line); align-items: baseline;
-        transition: background-color 0.2s var(--ease-out);
-      }
-      #who .who-list li:last-child { border-bottom: 1px solid var(--line); }
-      #who .who-list b { font-size: 17px; color: var(--text); font-weight: 700; line-height: 1.3; letter-spacing: -0.005em; }
-      #who .who-list span { font-size: 15.5px; color: var(--muted); line-height: 1.45; }
-      #who .who-note { margin-top: 16px; font-size: 13.5px; color: var(--faint); }
-      @media (max-width: 860px) {
-        #who .who-grid { grid-template-columns: 1fr; gap: 36px; }
-        #who .who-grid > div:first-child { position: static; }
-        #who .who-list li { grid-template-columns: 1fr; gap: 4px; padding: 16px 0 14px; }
-      }
-
-      /* ---------------- How it works ----------------
-         The nine steps Vizzie replaces, in three groups, each braced to the
-         one Vizzie step (Connect / Explore / Share) that does its job. The
-         old tools are quieter; the Vizzie verbs are the loudest thing here. */
-      #how { background: linear-gradient(180deg, transparent, rgba(20,24,32,0.85) 18%, rgba(20,24,32,0.85) 82%, transparent); }
-      .wf-head { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px 56px; align-items: baseline; }
-      .wf-head h3 { font-size: var(--step-1); font-weight: 750; letter-spacing: -0.01em; color: var(--muted); }
-      .wf-head .sub { max-width: 40em; font-size: var(--step-0); }
-      .wf { margin-top: 48px; gap: 28px; }
-      .wf-group {
-        position: relative; display: flex; flex-direction: column;
-        background: rgba(14, 17, 22, 0.72); border: 1px solid var(--line); border-radius: 10px;
-        padding: 26px 18px 30px;
-      }
-      .wf-steps { display: grid; grid-template-columns: 1fr 12px 1fr 12px 1fr; align-items: start; min-height: 9.25em; }
-      .wf-step { text-align: center; min-width: 0; text-wrap: balance; }
-      .wf-icon {
-        display: flex; align-items: center; justify-content: center;
-        width: 48px; height: 48px; margin: 0 auto 10px; color: var(--muted);
-        border: 1px solid var(--line-strong); border-radius: 50%;
-        background: var(--panel);
-      }
-      .wf-icon svg { width: 22px; height: 22px; stroke-width: 1.5; }
-      .wf-tool { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
-      .wf-what { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; margin-top: 4px; }
-      .wf-arrow { display: flex; justify-content: center; height: 48px; align-items: center; color: var(--faint); }
-      .wf-arrow svg { width: 10px; height: 7px; flex: none; }
-      .wf-bridge { position: absolute; top: 26px; right: -22px; width: 16px; z-index: 1; }
-      .wf-brace {
-        height: 14px; margin: 22px 6px 0; border: 1.5px solid var(--brand-line);
-        border-top: 0; border-radius: 0 0 6px 6px;
-      }
-      .wf-now { margin-top: 18px; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
-      .wf-now b {
-        display: block; margin-top: 4px; color: var(--brand-text);
-        font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem); letter-spacing: -0.025em; text-transform: none; line-height: 1.05;
-      }
-      .wf-said { margin: 10px auto 0; max-width: 30ch; text-align: center; font-size: 15.5px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
-      @media (max-width: 900px) {
-        .wf-head { grid-template-columns: 1fr; }
-        .wf.grid { gap: 48px; }
-        .wf-bridge { top: auto; bottom: -35px; right: auto; left: 50%; width: 22px; height: 22px; transform: translateX(-50%) rotate(90deg); }
-      }
-
-      /* ---------------- Connected data ---------------- */
-      .stat-line { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); max-width: 30em; line-height: 1.35; letter-spacing: -0.015em; margin-bottom: 8px; color: var(--muted); text-wrap: pretty; }
-      .stat-line b { font-weight: 750; color: var(--text); font-variant-numeric: tabular-nums; }
-
-      /* App video */
-      .shot { width: 100%; height: auto; border-radius: var(--radius); display: block; }
-
-      /* Portals list */
-      .portals { columns: 240px 4; column-gap: 36px; margin-top: 44px; }
-      .pgrp { break-inside: avoid; margin-bottom: 26px; }
-      .phdr {
-        font-size: 13px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text);
-        border-bottom: 1px solid var(--line-strong); padding-bottom: 8px; margin-bottom: 8px;
-      }
-      .prow { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; padding: 3px 0; line-height: 1.45; }
-      .prow .pn { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .prow .pc { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
-
-      /* ---------------- Quick maps ---------------- */
-      .qm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 28px; margin-top: 44px; }
-      .qm { display: flex; flex-direction: column; }
-      .qm img {
-        display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
-        border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
-      }
-      .qm .qb { padding: 16px 0 0; display: flex; flex-direction: column; flex: 1; }
-      .qm h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
-      .qm dl { margin-top: auto; padding-top: 4px; }
-      .qm dl div { display: grid; grid-template-columns: 104px 1fr; gap: 8px; padding: 4px 0; font-size: 14px; line-height: 1.45; }
-      .qm dt { color: var(--text); font-weight: 700; display: flex; align-items: baseline; gap: 7px; }
-      .qm dt::before {
-        content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box;
-        transform: translateY(0);
-      }
-      .qm dd { color: var(--muted); }
-      .qm .y dt::before { background: var(--brand-text); }
-      .qm .p dt::before { border: 2px solid var(--brand-text); }
-      .qm .n dt::before { background: var(--faint); height: 2px; width: 10px; border-radius: 1px; transform: translateY(-4px); }
-      .qm .n dt, .qm .n dd { color: var(--faint); }
-      .qm-key { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; font-size: 14px; color: var(--muted); }
-      .qm-key span { display: inline-flex; align-items: center; gap: 8px; }
-      .qm-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; }
-      .qm-key .y { background: var(--brand-text); }
-      .qm-key .p { border: 2px solid var(--brand-text); }
-      .qm-key .n { background: var(--faint); height: 2px; border-radius: 1px; }
-      /* Compact by default: each card keeps one row of country dots, and
-         "Show coverage" opens the detail under every card at once. */
-      .qm-bar {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
-        margin-top: 36px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius);
-        background: rgba(20, 24, 32, 0.8);
-      }
-      .qm-bar .qm-key { margin-top: 0; }
-      .btn.qm-toggle {
-        min-height: 40px; padding: 10px 16px 8px; font-size: 14.5px;
-        color: var(--text); background: transparent; border-color: var(--line-strong); box-shadow: none;
-      }
-      .btn.qm-toggle:hover { background: rgba(255,255,255,0.05); }
-      .qm-toggle svg { transition: transform 0.25s var(--ease-out); }
-      .qm-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-      .qm-compact .qm dl { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-      .qm-compact .qm dl div { display: block; padding: 0; }
-      .qm-compact .qm dd, .qm-compact .qm-more { display: none; }
-      /* Census is everywhere it exists, so its compact line is one dot and a
-         run of country codes (each dt's data-short) split by slashes; the
-         full names come back with Show coverage. */
-      .qm-compact .qm-census dl { display: block; font-size: 14px; line-height: 1.7; }
-      .qm-compact .qm-census dl div, .qm-compact .qm-census dt { display: inline; }
-      .qm-compact .qm-census dt { white-space: nowrap; font-size: 0; }
-      .qm-compact .qm-census dt::after { content: attr(data-short); font-size: 14px; }
-      .qm-compact .qm-census dl div:not(:last-child)::after { content: "\00a0/ "; color: var(--faint); }
-      .qm-compact .qm-census dt::before { display: none; }
-      .qm-compact .qm-census div:first-child dt::before { display: inline-block; margin-right: 7px; }
-      /* US and Canadian visitors see tree canopy in place of planning constraints. */
-      .qm.na-only { display: none; }
-      .visitor-na .qm.na-only { display: flex; }
-      .visitor-na .qm.not-na { display: none; }
-      .qm-more { font-size: 15.5px !important; }
-      @media (max-width: 1040px) { .qm-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 560px) { .qm-grid { grid-template-columns: 1fr; gap: 36px; } .qm img { aspect-ratio: 16 / 9; } .qm-bar { padding: 14px; } }
-
-      /* ---------------- Examples: an atlas of real maps ---------------- */
-      #examples .grid { grid-template-columns: repeat(3, 1fr); column-gap: 28px; row-gap: 48px; }
-      a.card.example { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
-      .ex-img {
-        display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
-        border-radius: var(--radius); margin-bottom: 16px; background: var(--card);
-        border: 1px solid var(--line);
-        transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out), border-color 0.3s var(--ease-out);
-      }
-      a.card.example:hover .ex-img {
-        transform: translateY(-3px); border-color: var(--line-strong);
-        box-shadow: 0 24px 50px -24px rgba(0,0,0,0.9);
-      }
-      a.card.example h3 { transition: color 0.2s var(--ease-out); }
-      a.card.example:hover h3 { color: #fff; text-decoration: underline; text-decoration-color: var(--brand-line); text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
-      a.card.example:first-child { grid-column: span 2; grid-row: span 2; }
-      a.card.example:first-child h3 { font-size: var(--step-2); }
-      a.card.example:first-child p { font-size: 17px; max-width: 34em; }
-      a.card.example:first-child .ex-img { aspect-ratio: 8 / 7; }
-      .card .place {
-        display: block; order: -1; margin: 0 0 4px;
-        font-size: 12.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--faint);
-      }
-      a.card.example .ex-img { order: -2; }
-      #examples > .wrap > .sub:last-child { margin-top: 48px !important; font-size: var(--step-1); color: var(--text); max-width: 32em; line-height: 1.45; }
-
-      /* ---------------- Mission ---------------- */
-      #mission h2 { max-width: 18ch; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); }
-      .mission-prose {
-        font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.4375rem); line-height: 1.55; max-width: 34em; color: var(--muted);
-        margin-left: auto; margin-top: -8px; text-wrap: pretty;
-      }
-      .mission-prose, #mission .sub { max-width: 680px; width: 100%; }
-      #mission .sub { margin-left: auto; font-size: 16px; }
-      #mission a[style], .final a[style] { color: var(--text) !important; text-decoration: underline !important; text-decoration-color: var(--brand-line) !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 4px; }
-      #mission .wrap { display: flex; flex-direction: column; }
-      @media (max-width: 860px) { .mission-prose, #mission .sub { margin-left: 0; } .mission-prose { margin-top: 0; } }
-
-      /* ---------------- Final CTA ---------------- */
-      .final { padding-bottom: clamp(72px, 8vw, 112px); }
-      .final-grid {
-        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(36px, 5vw, 72px); align-items: center;
-        background: linear-gradient(135deg, rgba(211,43,150,0.16), rgba(20,24,32,0.92) 55%);
-        border: 1px solid var(--line-strong); border-radius: 14px;
-        padding: clamp(32px, 4vw, 56px);
-      }
-      .final h2 { font-size: clamp(2rem, 1.4rem + 2vw, 2.875rem); max-width: 14ch; }
-      .final .sub { margin: 16px 0 0; }
-      .final .cta-row { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-      .final .cta-row .btn { min-height: 50px; padding: 15px 26px 13px; font-size: 16px; }
-      .final-shot { margin: 0; }
-      .final-shot img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.9); }
-
-      /* ---------------- Footer ---------------- */
-      footer.site { padding: 36px 0 44px; border-top: 1px solid var(--line); background: rgba(14,17,22,0.9); }
-      footer.site .wrap {
-        display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
-        justify-content: space-between;
-      }
-      footer.site a { color: var(--muted); text-decoration: none; font-size: 14.5px; padding: 6px 0; }
-      footer.site a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--brand-line); }
-      footer.site .links { display: flex; gap: 6px 24px; flex-wrap: wrap; }
-      footer.site .copy { font-size: 13.5px; color: var(--faint); }
-
-      @media (max-width: 860px) {
-        .g3, #examples .grid { grid-template-columns: 1fr; }
-        a.card.example:first-child { grid-column: auto; grid-row: auto; }
-        a.card.example:first-child .ex-img { aspect-ratio: 16 / 10; }
-        .final-grid { grid-template-columns: 1fr; gap: 32px; }
-        header.site .brand .beta { display: none; }
-        #examples .grid { row-gap: 40px; }
-      }
-      @media (max-width: 1100px) and (min-width: 861px) {
-        #examples .grid { grid-template-columns: repeat(2, 1fr); }
-        a.card.example:first-child { grid-column: span 2; grid-row: auto; }
-        a.card.example:first-child .ex-img { aspect-ratio: 16 / 9; }
-      }
-</style>
+    <link rel="preload" href="/vizzie-intro-poster-v7.jpg" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/home.css" />
     <script>
-      // One city per visit: the backdrop is a different Vizzie basemap render
-      // each session — sticky across pages so navigating doesn't reshuffle
-      // the map underfoot. No-JS visitors get Melbourne via the CSS fallback.
+      // One city per visit: the closing band's backdrop is a different Vizzie basemap
+      // render each session, sticky across pages. No-JS visitors get Melbourne.
       (function () {
         var cities = ['melbourne', 'newyork', 'london', 'paris', 'copenhagen', 'tokyo', 'delhi'];
         var pick;
@@ -552,683 +67,596 @@
     </script>
     <script src="/analytics.js" defer></script>
   </head>
-  <body>
-    <!-- Header -->
-    <header class="site">
-      <div class="wrap">
-        <a class="brand" href="/" style="text-decoration: none">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <polygon points="12,2 22,7 12,12 2,7" fill="#D32B96" />
-            <polyline points="2,12 12,17 22,12" stroke="#D32B96" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".65" />
-            <polyline points="2,17 12,22 22,17" stroke="#D32B96" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".4" />
+  <body class="home">
+    <header class="nav">
+      <div class="container">
+        <a class="wordmark" href="/" aria-label="Vizzie home">
+          <svg class="mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+            <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span class="word">Vizzie</span><span class="beta">beta</span>
         </a>
-        <div style="display: flex; gap: 10px; align-items: center">
-          <button type="button" class="btn ghost learn" id="learn-open" aria-haspopup="dialog" aria-label="Video Tutorials">
+        <nav class="nav-actions" aria-label="Account">
+          <button type="button" class="navlink learn" id="learn-open" aria-haspopup="dialog" aria-label="Video Tutorials">
             <span class="full">Video Tutorials</span><span class="short">Videos</span>
           </button>
-          <a class="btn ghost" data-app="/">Log in</a>
-          <a class="btn" data-app="/#signup">Sign up</a>
-        </div>
+          <a class="navlink" data-app="/">Log in</a>
+          <a class="btn btn--quiet btn--small" data-app="/#signup">Sign up</a>
+        </nav>
       </div>
     </header>
 
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap">
-        <h1>Unlocking the power of public data <br>for better cities</h1>
-        <p class="lead">
-          Vizzie is a mapping and analytics studio connected to the world's open
-          data. There's nothing to download, and you don't need a GIS specialist
-          to build beautiful maps, charts, and data stories.
-        </p>
-        <div class="cta-row">
-          <a class="btn" data-app="/#signup">Sign up free</a>
-          <a class="alt" href="#examples">Try an example, no sign-up needed</a>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-text">
+            <h1>Unlocking public data for better cities</h1>
+            <p class="lead">A mapping and analytics studio connected to the world’s open data.</p>
+            <div class="actions">
+              <a class="btn" data-app="/#signup">Sign up free</a>
+              <a class="textlink" href="#examples">Try an example, no sign-up needed</a>
+            </div>
+            <p class="note"><b>Now in beta.</b> A working version is live, and we’re welcoming early users.</p>
+          </div>
+          <figure class="film">
+            <!-- The intro video (the same one the app opens on a new project). Muted so the
+                 browser lets it autoplay; the captions are in the picture. -->
+            <video
+              id="intro-video"
+              class="shot"
+              src="https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/vizzie-intro-v7.mp4"
+              poster="/vizzie-intro-poster-v7.jpg"
+              width="1920"
+              height="1080"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              aria-label="A walkthrough of Vizzie: searching Sydney, adding the ABS regional population table from the Digital Atlas of Australia, joining it to SA2 boundaries, styling the map, switching the basemap to satellite imagery, adding a chart, sketching on the map, saving frames, presenting and publishing a link"
+            >
+              <track kind="captions" src="/intro-video/vizzie-intro-v7.vtt" srclang="en" label="English" />
+            </video>
+            <figcaption>
+              <span id="intro-sub">Search Sydney, open the ABS regional population table from the Digital Atlas of Australia, join it to SA2 boundaries, style the map, switch the basemap to satellite imagery, add a chart, sketch on it, save frames and publish the presentation as a link.</span>
+              <span id="intro-cta"><a class="textlink" data-app="/#view=tc750bdc9a97c4f0dbb8d0f67e57b03e3">Open this presentation</a> in Vizzie, no sign-up needed.</span>
+            </figcaption>
+          </figure>
+          <script>
+            // Visitors in the US and Canada get the Los Angeles cut (California's housing
+            // element progress reports), as the app does: by timezone, or by the browser's
+            // locale when there is no timezone. Its presentation isn't hosted, so the
+            // open-it link goes. The same visitors see tree canopy in Quick maps in place
+            // of planning constraints, through the visitor-na class on <html>.
+            (function () {
+              var tz = '', lang = '';
+              try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+              try { lang = navigator.language || ''; } catch (e) {}
+              var na = /^America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Yakutat|Metlakatla|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+|Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston|Cambridge_Bay|Yellowknife|Inuvik|Iqaluit|Rankin_Inlet|Resolute|Swift_Current|Atikokan|Blanc-Sablon|Nipigon|Thunder_Bay|Rainy_River|Pangnirtung)$|^Pacific\/Honolulu$/;
+              var region = (lang.split('-')[1] || '').toUpperCase();
+              var isNA = tz ? na.test(tz) : region === 'US' || region === 'CA';
+              if (!isNA) return;
+              document.documentElement.classList.add('visitor-na');
+              var v = document.getElementById('intro-video');
+              v.src = 'https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/vizzie-intro-us-v2.mp4';
+              v.poster = '/vizzie-intro-poster-us-v2.jpg';
+              v.setAttribute('aria-label', "A walkthrough of Vizzie: searching Los Angeles, opening California's housing element progress reports from data.ca.gov, narrowing them to Los Angeles County in 2025, mapping the applications as a heatmap and as points, switching the basemap to satellite imagery, adding a chart, sketching on the map, saving frames, presenting and publishing a link");
+              v.querySelector('track').src = '/intro-video/vizzie-intro-us-v2.vtt';
+              document.getElementById('intro-sub').textContent = "Search Los Angeles, open California’s housing element progress reports from data.ca.gov, narrow 358,000 applications to Los Angeles County in 2025, map them as a heatmap and as points, switch the basemap to satellite imagery, add a chart, sketch on it, save frames and publish the presentation as a link.";
+              document.getElementById('intro-cta').style.display = 'none';
+            })();
+          </script>
         </div>
-        <p class="note"><b>Now in beta.</b> A working version is live, and we're welcoming early users.</p>
-        <div class="hero-media">
-          <!-- The intro video (the same one the app opens on a new project). Muted
-               so the browser lets it autoplay; the captions are in the picture.
-               Hosted on R2 beside the basemaps — a plain <video src> needs no CORS. -->
-          <video
-            id="intro-video"
-            class="shot"
-            src="https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/vizzie-intro-v7.mp4"
-            poster="vizzie-intro-poster-v7.jpg"
-            width="1920"
-            height="1080"
-            autoplay
-            muted
-            loop
-            playsinline
-            controls
-            preload="metadata"
-            aria-label="A walkthrough of Vizzie: searching Sydney, adding the ABS regional population table from the Digital Atlas of Australia, joining it to SA2 boundaries, styling the map, switching the basemap to satellite imagery, adding a chart, sketching on the map, saving frames, presenting and publishing a link"
-          >
-            <track kind="captions" src="intro-video/vizzie-intro-v7.vtt" srclang="en" label="English" />
-          </video>
-          <p class="cap" id="intro-sub">
-            Search Sydney, open the ABS regional population table from the Digital
-            Atlas of Australia, join it to SA2 boundaries, style the map, switch
-            the basemap to satellite imagery, add a chart, sketch on it, save
-            frames and publish the presentation as a link.
-          </p>
-          <p class="cap" id="intro-cta"><a data-app="/#view=tc750bdc9a97c4f0dbb8d0f67e57b03e3">Open this presentation</a> in Vizzie, no sign-up needed.</p>
-        </div>
-        <script>
-          // Visitors in the US and Canada get the Los Angeles cut (California's
-          // housing element progress reports), as the app does: by timezone,
-          // or by the browser's locale when there is no timezone.
-          // Its presentation isn't hosted, so the open-it button goes.
-          // The same visitors see tree canopy in Quick maps in place of
-          // planning constraints, through the visitor-na class on <html>.
-          (function () {
-            var tz = '', lang = '';
-            try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-            try { lang = navigator.language || ''; } catch (e) {}
-            var na = /^America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Yakutat|Metlakatla|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+|Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston|Cambridge_Bay|Yellowknife|Inuvik|Iqaluit|Rankin_Inlet|Resolute|Swift_Current|Atikokan|Blanc-Sablon|Nipigon|Thunder_Bay|Rainy_River|Pangnirtung)$|^Pacific\/Honolulu$/;
-            var region = (lang.split('-')[1] || '').toUpperCase();
-            // Every US and Canadian zone is in the list; the locale only decides
-            // when the browser gives no timezone at all.
-            var isNA = tz ? na.test(tz) : region === 'US' || region === 'CA';
-            if (!isNA) return;
-            document.documentElement.classList.add('visitor-na');
-            var v = document.getElementById('intro-video');
-            v.src = 'https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/vizzie-intro-us-v2.mp4';
-            v.poster = 'vizzie-intro-poster-us-v2.jpg';
-            v.setAttribute('aria-label', "A walkthrough of Vizzie: searching Los Angeles, opening California's housing element progress reports from data.ca.gov, narrowing them to Los Angeles County in 2025, mapping the applications as a heatmap and as points, switching the basemap to satellite imagery, adding a chart, sketching on the map, saving frames, presenting and publishing a link");
-            v.querySelector('track').src = 'intro-video/vizzie-intro-us-v2.vtt';
-            document.getElementById('intro-sub').textContent = "Search Los Angeles, open California's housing element progress reports from data.ca.gov, narrow 358,000 applications to Los Angeles County in 2025, map them as a heatmap and as points, switch the basemap to satellite imagery, add a chart, sketch on it, save frames and publish the presentation as a link.";
-            document.getElementById('intro-cta').style.display = 'none';
-          })();
-        </script>
-      </div>
-    </section>
+      </section>
 
-    <!-- Who is Vizzie for: place professionals, ordered by how often each role
-         answered our surveys (Nov 2026, n=83: planners and urban designers 21,
-         engineers 17, GIS and data analysts 13, development and project managers 11,
-         government 7, property 4, landscape architects and architects 4,
-         environmental scientists 3). 59 of 83 could use data but not join it to
-         boundaries (skill ladder: "data-literate, can't join" 39, "Google Earth
-         level" 19, non-mapper 1). -->
-    <section id="who">
-      <div class="wrap">
-        <div class="who-grid">
-          <div>
+      <!-- Who is Vizzie for: place professionals, ordered by how often each role answered
+           our surveys (Nov 2026, n=83). 59 of 83 could use data but not join it to boundaries. -->
+      <section id="who" class="section">
+        <div class="container grid12">
+          <div class="who-intro">
             <h2>Who is Vizzie for?</h2>
-            <p class="sub" style="margin-top: 16px">
-              Vizzie is for place professionals: people who use data to tell visual
-              stories about a place, for a client, a government or a community. Most of
-              them aren't GIS specialists, and they shouldn't need to be. Vizzie finds
-              the data, joins it to the right boundaries and maps it, so you can work
-              with the evidence yourself rather than handing it to someone else.
+            <p>
+              Vizzie is for place professionals: people who use data to tell visual stories
+              about a place, for a client, a government or a community. Most of them aren’t GIS
+              specialists, and they shouldn’t need to be. Vizzie finds the data, joins it to the
+              right boundaries and maps it, so you can work with the evidence yourself rather
+              than handing it to someone else.
             </p>
-            <p class="who-stat">
+            <p class="who-figure">
               <b>7 in 10</b>
-              <span>place professionals we surveyed could work with data but couldn't join it to boundaries themselves (59 of 83, November 2026).</span>
+              <span>place professionals we surveyed could work with data but couldn’t join it to boundaries themselves (59 of 83, November 2026).</span>
             </p>
           </div>
-          <div>
-            <ul class="who-list">
-              <li><b>Urban planners and urban designers</b><span>Site context, existing conditions and engagement maps</span></li>
-              <li><b>Civil, transport and environmental engineers</b><span>Constraints, hazards and catchments for a project</span></li>
-              <li><b>GIS and data analysts</b><span>A self-serve tool for colleagues, so your time goes to the hard analysis</span></li>
-              <li><b>Development and project managers</b><span>Due diligence and feasibility evidence for a site</span></li>
-              <li><b>Government planners and policy analysts</b><span>Census, housing and service maps for reports</span></li>
-              <li><b>Property and real estate analysts</b><span>Demographics, zoning and nearby supply</span></li>
-              <li><b>Landscape architects and architects</b><span>Canopy, heat and demographics for a design brief</span></li>
-              <li><b>Environmental scientists and consultants</b><span>Flood, wetland and vegetation evidence for assessments</span></li>
-              <li><b>Community and non-profit organisations</b><span>Evidence for submissions and funding cases</span></li>
-            </ul>
-            <p class="who-note">Drawn from our surveys of place professionals, July and November 2026 (113 responses).</p>
+          <dl class="roles">
+            <div><dt>Urban planners and urban designers</dt><dd>Site context, existing conditions and engagement maps</dd></div>
+            <div><dt>Civil, transport and environmental engineers</dt><dd>Constraints, hazards and catchments for a project</dd></div>
+            <div><dt>GIS and data analysts</dt><dd>A self-serve tool for colleagues, so your time goes to the hard analysis</dd></div>
+            <div><dt>Development and project managers</dt><dd>Due diligence and feasibility evidence for a site</dd></div>
+            <div><dt>Government planners and policy analysts</dt><dd>Census, housing and service maps for reports</dd></div>
+            <div><dt>Property and real estate analysts</dt><dd>Demographics, zoning and nearby supply</dd></div>
+            <div><dt>Landscape architects and architects</dt><dd>Canopy, heat and demographics for a design brief</dd></div>
+            <div><dt>Environmental scientists and consultants</dt><dd>Flood, wetland and vegetation evidence for assessments</dd></div>
+            <div><dt>Community and non-profit organisations</dt><dd>Evidence for submissions and funding cases</dd></div>
+          </dl>
+          <p class="roles-note">Drawn from our surveys of place professionals, July and November 2026 (113 responses).</p>
+        </div>
+      </section>
+
+      <!-- How it works: the nine-step workflow, as a table of the three moves that replace it -->
+      <section id="how" class="section--s band">
+        <div class="container">
+          <div class="head-split">
+            <h2>From open data to a finished map, in one place.</h2>
+            <p class="lead">There’s nothing to download, and you don’t need a GIS specialist to build beautiful maps, charts, and data stories.</p>
           </div>
+          <table class="flow">
+            <caption>The workflow it replaces. For planning, design and place professionals, creating evidence-based visuals can currently take nine steps across separate tools, with each export severing the live data for easy updates.</caption>
+            <thead>
+              <tr><th scope="col">In Vizzie</th><th scope="col">What it does</th><th scope="col">The steps it replaces</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="#connect">Connect</a></th>
+                <td class="said">Browse and connect to <span data-fact="portal-count">298</span> open-data portals around the world in real time, with <span data-fact="dataset-total">4.5M+</span> datasets. Nothing to download or reformat.</td>
+                <td><ol class="steps">
+                  <li><span class="tool">Google</span><span class="what">Search for the right portal</span></li>
+                  <li><span class="tool">Data portal</span><span class="what">Search the portal for a dataset</span></li>
+                  <li><span class="tool">Downloads</span><span class="what">Download the files</span></li>
+                </ol></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#quick-maps">Explore</a></th>
+                <td class="said">Map, chart, and analyse place-based data together on one linked canvas. You get powerful spatial analysis without having to be an expert.</td>
+                <td><ol class="steps" style="--from: 3">
+                  <li><span class="tool">ArcGIS or QGIS</span><span class="what">Upload the data to GIS</span></li>
+                  <li><span class="tool">GIS</span><span class="what">Join the data to boundaries</span></li>
+                  <li><span class="tool">Excel or Power BI</span><span class="what">Build the charts</span></li>
+                </ol></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#examples">Share</a></th>
+                <td class="said">Turn what you find into presentation-ready maps and interactive stories you can publish and share with a link.</td>
+                <td><ol class="steps" style="--from: 6">
+                  <li><span class="tool">Illustrator</span><span class="what">Export to redraw the graphics</span></li>
+                  <li><span class="tool">PowerPoint</span><span class="what">Export to slides to present</span></li>
+                  <li><span class="tool">Website</span><span class="what">Host the deck or PDF</span></li>
+                </ol></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- How it works -->
-    <section id="how">
-      <div class="wrap">
-        <h2>From open data to a finished map, in one place.</h2>
-
-        <div class="wf-head">
-          <h3>The workflow it replaces</h3>
-          <p class="sub">For planning, design and place professionals, creating evidence-based visuals can currently take nine steps across separate tools, with each export severing the live data for easy updates.</p>
-        </div>
-        <div class="grid g3 wf">
-          <div class="wf-group">
-            <div class="wf-steps">
-              <div class="wf-step">
-                <div class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5.5 5.5" />
-                </svg></div>
-                <span class="wf-tool">Google</span>
-                <span class="wf-what">Search for the right portal</span>
-              </div>
-              <div class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5" /></svg></div>
-              <div class="wf-step">
-                <div class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 8.5h18M7 12.5h10M7 16h6" />
-                </svg></div>
-                <span class="wf-tool">Data portal</span>
-                <span class="wf-what">Search the portal for a dataset</span>
-              </div>
-              <div class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5" /></svg></div>
-              <div class="wf-step">
-                <div class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 17v3h16v-3" />
-                </svg></div>
-                <span class="wf-tool">Downloads</span>
-                <span class="wf-what">Download the files</span>
-              </div>
-            </div>
-            <div class="wf-arrow wf-bridge" aria-hidden="true"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5" /></svg></div>
-            <div class="wf-brace"></div>
-            <p class="wf-now">In Vizzie: <b>Connect</b></p>
-            <p class="wf-said">Browse and connect to <span data-fact="portal-count">298</span> open-data portals around the world in real time — <span data-fact="dataset-total">4.5M+</span> datasets. Nothing to download or reformat.</p>
+      <!-- Stage 1: Connect. Figures as on the live homepage (generated there by
+           tools/build-homepage-data.mjs; copied by hand here, counts as at 8 November 2026). -->
+      <section id="connect" class="section data">
+        <div class="container">
+          <div class="stage-head">
+            <h2>1. Connect</h2>
+            <p class="lead">The world’s open data, in one place.</p>
           </div>
-          <div class="wf-group">
-            <div class="wf-steps">
-              <div class="wf-step">
-                <div class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3.5 21 8l-9 4.5L3 8Z" /><path d="m3 12.5 9 4.5 9-4.5" /><path d="m3 16.5 9 4.5 9-4.5" />
-                </svg></div>
-                <span class="wf-tool">ArcGIS or QGIS</span>
-                <span class="wf-what">Upload the data to GIS</span>
-              </div>
-              <div class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5" /></svg></div>
-              <div class="wf-step">
-                <div class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3.5 4.5 11 3l1.5 7-8 2.5Z" /><path d="M11 3l9.5 2-1 8-7-3" /><path d="M4.5 12.5 12.5 10l7 3-1.5 7.5-12 .5Z" />
-                </svg></div>
-                <span class="wf-tool">GIS</span>
-                <span class="wf-what">Join the data to boundaries</span>
-              </div>
-              <div class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5" /></svg></div>
-              <div class="wf-step">
-                <div class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 20h16M7 16.5V11M12 16.5V6M17 16.5v-4.5" />
-                </svg></div>
-                <span class="wf-tool">Excel or Power BI</span>
-                <span class="wf-what">Build the charts</span>
-              </div>
-            </div>
-            <div class="wf-arrow wf-bridge" aria-hidden="true"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5" /></svg></div>
-            <div class="wf-brace"></div>
-            <p class="wf-now">In Vizzie: <b>Explore</b></p>
-            <p class="wf-said">Map, chart, and analyse place-based data together on one linked canvas. You get powerful spatial analysis without having to be an expert.</p>
-          </div>
-          <div class="wf-group">
-            <div class="wf-steps">
-              <div class="wf-step">
-                <div class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3 5.5 10.5 8 19h8l2.5-8.5Z" /><path d="M12 3v7.5" /><circle cx="12" cy="12" r="1.5" /><path d="M8 21h8" />
-                </svg></div>
-                <span class="wf-tool">Illustrator</span>
-                <span class="wf-what">Export to redraw the graphics</span>
-              </div>
-              <div class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5" /></svg></div>
-              <div class="wf-step">
-                <div class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M12 16v4M8.5 20h7M7.5 12.5l3-3 2 2 4-4" />
-                </svg></div>
-                <span class="wf-tool">PowerPoint</span>
-                <span class="wf-what">Export to slides to present</span>
-              </div>
-              <div class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10.5 1.5 14 5l-3.5 3.5" /></svg></div>
-              <div class="wf-step">
-                <div class="wf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z" />
-                </svg></div>
-                <span class="wf-tool">Website</span>
-                <span class="wf-what">Host the deck or PDF</span>
-              </div>
-            </div>
-            <div class="wf-brace"></div>
-            <p class="wf-now">In Vizzie: <b>Share</b></p>
-            <p class="wf-said">Turn what you find into presentation-ready maps and interactive stories you can publish and share with a link.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Quick maps: what each layer covers in the US, Australia and the UK,
-         plus every other country with census quick maps on the Census card.
-         Coverage is read from the connector's land-layer registry and the
-         census presets (topic counts = presets in ~/vizzie/src/features/main/
-         census/presets*.ts); recheck it whenever a source is added or pulled.
-         Thumbnails are cropped from the studio (quick-maps/*.webp).
-         US and Canadian visitors see the Tree canopy card (na-only) in place
-         of Planning constraints (not-na); everyone else sees constraints. -->
-    <section id="quick-maps" class="qm-compact">
-      <div class="wrap">
-        <h2>Ready-made maps for the place you search.</h2>
-        <p class="sub" style="margin-top: 12px">
-          Search a town, suburb or city and open Quick maps. Vizzie draws census,
-          property and terrain layers for that place from official open sources,
-          already joined to boundaries, so there's nothing to find, download or
-          match up. What you get depends on what each country, state and council
-          publishes openly, so coverage varies. This is where it stands today.
-        </p>
-
-        <div class="qm-grid" id="qm-grid">
-          <article class="qm qm-census">
-            <img src="/quick-maps/census-ces.webp" width="640" height="480" loading="lazy"
-              alt="CalEnviroScreen 5.0 score percentile by census tract in Fresno, California" />
-            <div class="qb">
-              <h3>Census</h3>
-              <dl>
-                <div class="y"><dt data-short="USA">USA</dt><dd>37 topics, 2020–2024</dd></div>
-                <div class="y"><dt data-short="AUS">Australia</dt><dd>25 topics, 2021</dd></div>
-                <div class="y"><dt data-short="UK">UK</dt><dd>28 topics, 2021–22</dd></div>
-                <div class="y"><dt data-short="CAN">Canada</dt><dd>35 topics, 2021</dd></div>
-                <div class="y"><dt data-short="IRL">Ireland</dt><dd>28 topics, 2022</dd></div>
-                <div class="y"><dt data-short="FRA">France</dt><dd>24 topics, 2022</dd></div>
-                <div class="y"><dt data-short="NLD">Netherlands</dt><dd>20 topics, 2024</dd></div>
-                <div class="y"><dt data-short="SGP">Singapore</dt><dd>24 topics, 2025</dd></div>
-                <div class="y"><dt data-short="THA">Thailand</dt><dd>8 topics, 2024</dd></div>
-                <div class="y"><dt data-short="EU">Rest of Europe</dt><dd>9 topics, 2021, in 27 EU and EFTA countries</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="qm">
-            <img src="/quick-maps/parcels.webp" width="640" height="480" loading="lazy"
-              alt="Property parcels in Paddington, Sydney" />
-            <div class="qb">
-              <h3>Parcels</h3>
-              <dl>
-                <div class="p"><dt>USA</dt><dd>Statewide in 14 states and DC, plus city and county sources. Licence terms rule out AZ, MI, NV, NM and TN for now.</dd></div>
-                <div class="p"><dt>Australia</dt><dd>NSW, Vic, Qld, ACT and Tas. Not WA or SA, where the cadastre isn't open data; NT not yet.</dd></div>
-                <div class="p"><dt>UK</dt><dd>England, Wales and Scotland. Not Northern Ireland, which has no open parcels.</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="qm">
-            <img src="/quick-maps/landuse.webp" width="640" height="480" loading="lazy"
-              alt="Current land use in Salt Lake City, Utah" />
-            <div class="qb">
-              <h3>Current land use</h3>
-              <dl>
-                <div class="p"><dt>USA</dt><dd>Statewide in 11 states and DC, plus regional and city sources</dd></div>
-                <div class="p"><dt>Australia</dt><dd>Vic (mostly rural), Qld and SA</dd></div>
-                <div class="n"><dt>UK</dt><dd>No open land-use map as detailed as lots</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="qm">
-            <img src="/quick-maps/zoning.webp" width="640" height="480" loading="lazy"
-              alt="Planning zones in Fitzroy, Melbourne" />
-            <div class="qb">
-              <h3>Zoning</h3>
-              <dl>
-                <div class="p"><dt>USA</dt><dd>City and county zoning in most large metros; statewide in Maryland, Washington and DC</dd></div>
-                <div class="p"><dt>Australia</dt><dd>NSW, Vic, ACT, SA, and the Brisbane, Gold Coast, Moreton Bay and Sunshine Coast councils. Not WA, Tas or NT yet.</dd></div>
-                <div class="n"><dt>UK</dt><dd>The UK has no zoning; it has planning constraints instead</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="qm not-na">
-            <img src="/quick-maps/constraints.webp" width="640" height="480" loading="lazy"
-              alt="Planning constraints in Bath, England: conservation areas, listed buildings and flood zones" />
-            <div class="qb">
-              <h3>Planning constraints</h3>
-              <dl>
-                <div class="n"><dt>USA</dt><dd>Not available</dd></div>
-                <div class="n"><dt>Australia</dt><dd>Not available</dd></div>
-                <div class="y"><dt>UK</dt><dd>England, Scotland, Wales and Northern Ireland</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="qm na-only">
-            <img src="/quick-maps/canopy.webp" width="640" height="480" loading="lazy"
-              alt="Tree canopy mapped at 1 m across Piedmont, California" />
-            <div class="qb">
-              <h3>Tree canopy</h3>
-              <dl>
-                <div class="p"><dt>USA</dt><dd>California, Oregon and Washington statewide, plus the coastal and Great Lakes states. Not inland states such as Colorado.</dd></div>
-                <div class="n"><dt>Australia</dt><dd>Not available</dd></div>
-                <div class="n"><dt>UK</dt><dd>Not available</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="qm">
-            <img src="/quick-maps/contours.webp" width="640" height="480" loading="lazy"
-              alt="Contour lines across the Blue Mountains, west of Sydney" />
-            <div class="qb">
-              <h3>Contours</h3>
-              <dl>
-                <div class="y"><dt>USA</dt><dd>USGS 3DEP; 5 ft LiDAR contours for small areas</dd></div>
-                <div class="y"><dt>Australia</dt><dd>Geoscience Australia; 1–2 m where LiDAR covers</dd></div>
-                <div class="y"><dt>UK</dt><dd>OS Terrain 50 and OSNI 50 m</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="qm">
-            <img src="/quick-maps/waterways.webp" width="640" height="480" loading="lazy"
-              alt="Puget Sound, Lake Union and Lake Washington filled in around central Seattle, with its streams" />
-            <div class="qb">
-              <h3>Waterways</h3>
-              <dl>
-                <div class="y"><dt>USA</dt><dd>USGS 3D Hydrography Program</dd></div>
-                <div class="y"><dt>Australia</dt><dd>Geofabric streams and lakes</dd></div>
-                <div class="y"><dt>UK</dt><dd>OS Open Rivers and UKCEH lakes; DAERA rivers in Northern Ireland</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="qm">
-            <img src="/quick-maps/shading.webp" width="640" height="480" loading="lazy"
-              alt="Landform shading over the hills of Mill Valley, California" />
-            <div class="qb">
-              <h3>Landform shading</h3>
-              <dl>
-                <div class="y"><dt>USA</dt><dd>Nationwide</dd></div>
-                <div class="y"><dt>Australia</dt><dd>Nationwide; sharper where LiDAR covers</dd></div>
-                <div class="y"><dt>UK</dt><dd>Nationwide</dd></div>
-              </dl>
-            </div>
-          </article>
-        </div>
-
-        <div class="qm-bar">
-          <div class="qm-key" aria-hidden="true">
-            <span><i class="y"></i>Everywhere</span>
-            <span><i class="p"></i>In some places</span>
-            <span><i class="n"></i>Not available</span>
-          </div>
-          <button type="button" class="btn ghost qm-toggle" id="qm-toggle" aria-expanded="false" aria-controls="qm-grid">
-            <span>Show coverage</span>
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" /></svg>
-          </button>
-        </div>
-        <script>
-          (function () {
-            var b = document.getElementById('qm-toggle');
-            var s = document.getElementById('quick-maps');
-            b.addEventListener('click', function () {
-              var open = s.classList.toggle('qm-compact') === false;
-              b.setAttribute('aria-expanded', String(open));
-              b.querySelector('span').textContent = open ? 'Hide coverage' : 'Show coverage';
-            });
-          })();
-        </script>
-        <p class="sub qm-more" style="margin-top: 14px; font-size: 15px">
-          Parcels, land use or zoning reach 46 of the 50 largest US cities, and 33 have all three.
-          <span style="color: var(--faint)">Coverage as at 15 November 2026.</span>
-        </p>
-        <div class="cta-row" style="margin-top: 22px">
-          <a class="btn" data-app="/#signup">Try Quick maps free</a>
-          <span class="sub" style="align-self: center; font-size: 15px">Search any place and see what's there.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Connected data -->
-    <section class="data">
-      <div class="wrap">
-        <h2 style="margin-bottom: 26px">The world's open data, in one place.</h2>
 <!-- connected-data:begin (generated by tools/build-homepage-data.mjs) -->
-        <p class="stat-line"><b>298</b> open-data portals in <b>48</b> countries and regions, with <b>4.5M+</b> datasets you can map today.</p>
+          <p class="stat-line"><b>298</b> open-data portals in <b>48</b> countries and regions, with <b>4.5M+</b> datasets you can map today.</p>
 
-        <div class="portals">
-          <div class="pgrp"><div class="phdr">Global</div>
-            <div class="prow"><span class="pn">Harvard Dataverse</span><span class="pc">307,640</span></div>
-            <div class="prow"><span class="pn">NASA Open Data</span><span class="pc">36,517</span></div>
-            <div class="prow"><span class="pn">UN OCHA</span><span class="pc">30,038</span></div>
-            <div class="prow"><span class="pn">World Bank Data</span><span class="pc">7,985</span></div>
-            <div class="prow"><span class="pn">DHS Program</span><span class="pc">4,655</span></div>
-            <div class="prow"><span class="pn">WHO Global Health</span><span class="pc">3,091</span></div>
-            <div class="prow"><span class="pn">OECD Data Portal</span><span class="pc">1,549</span></div>
-            <div class="prow"><span class="pn">UN SDG Database</span><span class="pc">713</span></div>
+          <div class="portals">
+            <section class="pgrp"><h3>Global</h3>
+              <div class="prow"><span class="pn">Harvard Dataverse</span><span class="pc">307,640</span></div>
+              <div class="prow"><span class="pn">NASA Open Data</span><span class="pc">36,517</span></div>
+              <div class="prow"><span class="pn">UN OCHA</span><span class="pc">30,038</span></div>
+              <div class="prow"><span class="pn">World Bank Data</span><span class="pc">7,985</span></div>
+              <div class="prow"><span class="pn">DHS Program</span><span class="pc">4,655</span></div>
+              <div class="prow"><span class="pn">WHO Global Health</span><span class="pc">3,091</span></div>
+              <div class="prow"><span class="pn">OECD Data Portal</span><span class="pc">1,549</span></div>
+              <div class="prow"><span class="pn">UN SDG Database</span><span class="pc">713</span></div>
+            </section>
+            <section class="pgrp"><h3>European Union</h3>
+              <div class="prow"><span class="pn">data.europa.eu</span><span class="pc">1,817,740</span></div>
+              <div class="prow"><span class="pn">Eurostat</span><span class="pc">4,738</span></div>
+            </section>
+            <section class="pgrp"><h3>United States</h3>
+              <div class="prow"><span class="pn">Data.gov</span><span class="pc">535,132</span></div>
+              <div class="prow"><span class="pn">California</span><span class="pc">4,696</span></div>
+              <div class="prow"><span class="pn">NYC Open Data</span><span class="pc">2,416</span></div>
+              <div class="prow"><span class="pn">Washington, DC</span><span class="pc">1,917</span></div>
+              <div class="prow"><span class="pn">CDC</span><span class="pc">1,084</span></div>
+              <div class="prow"><span class="pn">US Census Bureau</span><span class="pc">318</span></div>
+              <div class="prow more"><span class="pn">…and 92 more</span><span class="pc"></span></div>
+            </section>
+            <section class="pgrp"><h3>Australia</h3>
+              <div class="prow"><span class="pn">Queensland Government</span><span class="pc">188,898</span></div>
+              <div class="prow"><span class="pn">data.gov.au</span><span class="pc">141,360</span></div>
+              <div class="prow"><span class="pn">New South Wales</span><span class="pc">17,210</span></div>
+              <div class="prow"><span class="pn">Victoria</span><span class="pc">5,617</span></div>
+              <div class="prow"><span class="pn">Western Australia</span><span class="pc">2,917</span></div>
+              <div class="prow"><span class="pn">Digital Atlas of Australia</span><span class="pc">812</span></div>
+              <div class="prow more"><span class="pn">…and 36 more</span><span class="pc"></span></div>
+            </section>
+            <section class="pgrp"><h3>Germany</h3>
+              <div class="prow"><span class="pn">Hamburg Transparency</span><span class="pc">250,551</span></div>
+              <div class="prow"><span class="pn">GovData</span><span class="pc">163,290</span></div>
+              <div class="prow"><span class="pn">Berlin Open Data</span><span class="pc">2,626</span></div>
+            </section>
+            <section class="pgrp"><h3>India</h3>
+              <div class="prow"><span class="pn">data.gov.in</span><span class="pc">181,444</span></div>
+              <div class="prow"><span class="pn">Tamil Nadu</span><span class="pc">19,580</span></div>
+              <div class="prow"><span class="pn">Karnataka</span><span class="pc">7,752</span></div>
+              <div class="prow more"><span class="pn">…and 9 more</span><span class="pc"></span></div>
+            </section>
+            <section class="pgrp"><h3>United Kingdom</h3>
+              <div class="prow"><span class="pn">data.gov.uk</span><span class="pc">60,037</span></div>
+              <div class="prow"><span class="pn">ONS Geography</span><span class="pc">3,502</span></div>
+              <div class="prow"><span class="pn">London Datastore</span><span class="pc">1,309</span></div>
+              <div class="prow more"><span class="pn">…and 3 more</span><span class="pc"></span></div>
+            </section>
+            <section class="pgrp"><h3>France</h3>
+              <div class="prow"><span class="pn">data.gouv.fr</span><span class="pc">75,158</span></div>
+              <div class="prow"><span class="pn">Paris Open Data</span><span class="pc">486</span></div>
+              <div class="prow more"><span class="pn">…and 11 more</span><span class="pc"></span></div>
+            </section>
+            <section class="pgrp"><h3>Canada</h3>
+              <div class="prow"><span class="pn">open.canada.ca</span><span class="pc">48,281</span></div>
+              <div class="prow"><span class="pn">British Columbia</span><span class="pc">3,364</span></div>
+              <div class="prow"><span class="pn">City of Toronto</span><span class="pc">556</span></div>
+              <div class="prow more"><span class="pn">…and 35 more</span><span class="pc"></span></div>
+            </section>
+            <section class="pgrp"><h3>Japan</h3>
+              <div class="prow"><span class="pn">BODIK</span><span class="pc">18,631</span></div>
+              <div class="prow"><span class="pn">e-Gov (national)</span><span class="pc">18,828</span></div>
+              <div class="prow"><span class="pn">Tokyo Metropolitan</span><span class="pc">9,678</span></div>
+            </section>
+            <section class="pgrp"><h3>New Zealand</h3>
+              <div class="prow"><span class="pn">data.govt.nz</span><span class="pc">33,410</span></div>
+              <div class="prow"><span class="pn">Auckland Council</span><span class="pc">235</span></div>
+              <div class="prow more"><span class="pn">…and 3 more</span><span class="pc"></span></div>
+            </section>
+            <section class="pgrp"><h3>Latin America</h3>
+              <div class="prow"><span class="pn">Colombia</span><span class="pc">8,469</span></div>
+              <div class="prow"><span class="pn">Chile</span><span class="pc">3,175</span></div>
+              <div class="prow"><span class="pn">Argentina</span><span class="pc">1,287</span></div>
+            </section>
+            <section class="pgrp"><h3>Pacific</h3>
+              <div class="prow"><span class="pn">Pacific Data Hub</span><span class="pc">15,919</span></div>
+              <div class="prow"><span class="pn">New Caledonia</span><span class="pc">385</span></div>
+            </section>
+            <section class="pgrp"><h3>And more</h3>
+              <div class="prow"><span class="pn">Ireland</span><span class="pc">22,940</span></div>
+              <div class="prow"><span class="pn">Netherlands</span><span class="pc">20,841</span></div>
+              <div class="prow"><span class="pn">Switzerland</span><span class="pc">16,213</span></div>
+              <div class="prow"><span class="pn">Singapore</span><span class="pc">4,665</span></div>
+              <div class="prow"><span class="pn">Spain, Belgium, Finland, Portugal…</span><span class="pc"></span></div>
+            </section>
           </div>
-          <div class="pgrp"><div class="phdr">European Union</div>
-            <div class="prow"><span class="pn">data.europa.eu</span><span class="pc">1,817,740</span></div>
-            <div class="prow"><span class="pn">Eurostat</span><span class="pc">4,738</span></div>
+          <p class="muted">…and new portals added regularly. Counts as at 8 November 2026, read live from each portal.</p>
+          <div class="after">
+            <a class="btn btn--quiet" href="/portals/">Explore all 298 portals</a>
+            <p>Live dataset counts, licences, and top publishers for each.</p>
           </div>
-          <div class="pgrp"><div class="phdr">United States</div>
-            <div class="prow"><span class="pn">Data.gov</span><span class="pc">535,132</span></div>
-            <div class="prow"><span class="pn">California</span><span class="pc">4,696</span></div>
-            <div class="prow"><span class="pn">NYC Open Data</span><span class="pc">2,416</span></div>
-            <div class="prow"><span class="pn">Washington, DC</span><span class="pc">1,917</span></div>
-            <div class="prow"><span class="pn">CDC</span><span class="pc">1,084</span></div>
-            <div class="prow"><span class="pn">US Census Bureau</span><span class="pc">318</span></div>
-            <div class="prow"><span class="pn" style="color: var(--faint)">…and 92 more</span><span class="pc"></span></div>
+          <!-- connected-data:end -->
+        </div>
+      </section>
+
+      <!-- Stage 2: Explore, through Quick maps. Coverage as at 15 November 2026; recheck
+           whenever a source is added or pulled. US and Canadian visitors see the Tree canopy
+           card (na-only) in place of Planning constraints (not-na). -->
+      <section id="quick-maps" class="section qm-compact">
+        <div class="container">
+          <div class="stage-head">
+            <h2>2. Explore</h2>
+            <p class="lead">Ready-made maps for the place you search.</p>
           </div>
-          <div class="pgrp"><div class="phdr">Australia</div>
-            <div class="prow"><span class="pn">Queensland Government</span><span class="pc">188,898</span></div>
-            <div class="prow"><span class="pn">data.gov.au</span><span class="pc">141,360</span></div>
-            <div class="prow"><span class="pn">New South Wales</span><span class="pc">17,210</span></div>
-            <div class="prow"><span class="pn">Victoria</span><span class="pc">5,617</span></div>
-            <div class="prow"><span class="pn">Western Australia</span><span class="pc">2,917</span></div>
-            <div class="prow"><span class="pn">Digital Atlas of Australia</span><span class="pc">812</span></div>
-            <div class="prow"><span class="pn" style="color: var(--faint)">…and 36 more</span><span class="pc"></span></div>
+          <div class="stage-intro-wrap">
+            <p class="stage-intro">
+              Search a town, suburb or city and open Quick maps. Vizzie draws census,
+              property and terrain layers for that place from official open sources,
+              already joined to boundaries, so there’s nothing to find, download or
+              match up. What you get depends on what each country, state and council
+              publishes openly, so coverage varies. This is where it stands today.
+            </p>
           </div>
-          <div class="pgrp"><div class="phdr">Germany</div>
-            <div class="prow"><span class="pn">Hamburg Transparency</span><span class="pc">250,551</span></div>
-            <div class="prow"><span class="pn">GovData</span><span class="pc">163,290</span></div>
-            <div class="prow"><span class="pn">Berlin Open Data</span><span class="pc">2,626</span></div>
+
+          <div class="qm-grid" id="qm-grid">
+            <article class="qm qm-census">
+              <img src="/quick-maps/census-ces.webp" width="640" height="480" loading="lazy"
+                alt="CalEnviroScreen 5.0 score percentile by census tract in Fresno, California" />
+              <div class="qb">
+                <h3>Census</h3>
+                <dl>
+                  <div class="y"><dt data-short="USA">USA</dt><dd>37 topics, 2020 to 2024</dd></div>
+                  <div class="y"><dt data-short="AUS">Australia</dt><dd>25 topics, 2021</dd></div>
+                  <div class="y"><dt data-short="UK">UK</dt><dd>28 topics, 2021 to 2022</dd></div>
+                  <div class="y"><dt data-short="CAN">Canada</dt><dd>35 topics, 2021</dd></div>
+                  <div class="y"><dt data-short="IRL">Ireland</dt><dd>28 topics, 2022</dd></div>
+                  <div class="y"><dt data-short="FRA">France</dt><dd>24 topics, 2022</dd></div>
+                  <div class="y"><dt data-short="NLD">Netherlands</dt><dd>20 topics, 2024</dd></div>
+                  <div class="y"><dt data-short="SGP">Singapore</dt><dd>24 topics, 2025</dd></div>
+                  <div class="y"><dt data-short="THA">Thailand</dt><dd>8 topics, 2024</dd></div>
+                  <div class="y"><dt data-short="EU">Rest of Europe</dt><dd>9 topics, 2021, in 27 EU and EFTA countries</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="qm">
+              <img src="/quick-maps/parcels.webp" width="640" height="480" loading="lazy" alt="Property parcels in Paddington, Sydney" />
+              <div class="qb">
+                <h3>Parcels</h3>
+                <dl>
+                  <div class="p"><dt>USA</dt><dd>Statewide in 14 states and DC, plus city and county sources. Licence terms rule out AZ, MI, NV, NM and TN for now.</dd></div>
+                  <div class="p"><dt>Australia</dt><dd>NSW, Vic, Qld, ACT and Tas. Not WA or SA, where the cadastre isn’t open data; NT not yet.</dd></div>
+                  <div class="p"><dt>UK</dt><dd>England, Wales and Scotland. Not Northern Ireland, which has no open parcels.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="qm">
+              <img src="/quick-maps/landuse.webp" width="640" height="480" loading="lazy" alt="Current land use in Salt Lake City, Utah" />
+              <div class="qb">
+                <h3>Current land use</h3>
+                <dl>
+                  <div class="p"><dt>USA</dt><dd>Statewide in 11 states and DC, plus regional and city sources</dd></div>
+                  <div class="p"><dt>Australia</dt><dd>Vic (mostly rural), Qld and SA</dd></div>
+                  <div class="n"><dt>UK</dt><dd>No open land-use map as detailed as lots</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="qm">
+              <img src="/quick-maps/zoning.webp" width="640" height="480" loading="lazy" alt="Planning zones in Fitzroy, Melbourne" />
+              <div class="qb">
+                <h3>Zoning</h3>
+                <dl>
+                  <div class="p"><dt>USA</dt><dd>City and county zoning in most large metros; statewide in Maryland, Washington and DC</dd></div>
+                  <div class="p"><dt>Australia</dt><dd>NSW, Vic, ACT, SA, and the Brisbane, Gold Coast, Moreton Bay and Sunshine Coast councils. Not WA, Tas or NT yet.</dd></div>
+                  <div class="n"><dt>UK</dt><dd>The UK has no zoning; it has planning constraints instead</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="qm not-na">
+              <img src="/quick-maps/constraints.webp" width="640" height="480" loading="lazy" alt="Planning constraints in Bath, England: conservation areas, listed buildings and flood zones" />
+              <div class="qb">
+                <h3>Planning constraints</h3>
+                <dl>
+                  <div class="n"><dt>USA</dt><dd>Not available</dd></div>
+                  <div class="n"><dt>Australia</dt><dd>Not available</dd></div>
+                  <div class="y"><dt>UK</dt><dd>England, Scotland, Wales and Northern Ireland</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="qm na-only">
+              <img src="/quick-maps/canopy.webp" width="640" height="480" loading="lazy" alt="Tree canopy mapped at 1 m across Piedmont, California" />
+              <div class="qb">
+                <h3>Tree canopy</h3>
+                <dl>
+                  <div class="p"><dt>USA</dt><dd>California, Oregon and Washington statewide, plus the coastal and Great Lakes states. Not inland states such as Colorado.</dd></div>
+                  <div class="n"><dt>Australia</dt><dd>Not available</dd></div>
+                  <div class="n"><dt>UK</dt><dd>Not available</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="qm">
+              <img src="/quick-maps/contours.webp" width="640" height="480" loading="lazy" alt="Contour lines across the Blue Mountains, west of Sydney" />
+              <div class="qb">
+                <h3>Contours</h3>
+                <dl>
+                  <div class="y"><dt>USA</dt><dd>USGS 3DEP; 5 ft LiDAR contours for small areas</dd></div>
+                  <div class="y"><dt>Australia</dt><dd>Geoscience Australia; 1 to 2 m where LiDAR covers</dd></div>
+                  <div class="y"><dt>UK</dt><dd>OS Terrain 50 and OSNI 50 m</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="qm">
+              <img src="/quick-maps/waterways.webp" width="640" height="480" loading="lazy" alt="Puget Sound, Lake Union and Lake Washington filled in around central Seattle, with its streams" />
+              <div class="qb">
+                <h3>Waterways</h3>
+                <dl>
+                  <div class="y"><dt>USA</dt><dd>USGS 3D Hydrography Program</dd></div>
+                  <div class="y"><dt>Australia</dt><dd>Geofabric streams and lakes</dd></div>
+                  <div class="y"><dt>UK</dt><dd>OS Open Rivers and UKCEH lakes; DAERA rivers in Northern Ireland</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="qm">
+              <img src="/quick-maps/shading.webp" width="640" height="480" loading="lazy" alt="Landform shading over the hills of Mill Valley, California" />
+              <div class="qb">
+                <h3>Landform shading</h3>
+                <dl>
+                  <div class="y"><dt>USA</dt><dd>Nationwide</dd></div>
+                  <div class="y"><dt>Australia</dt><dd>Nationwide; sharper where LiDAR covers</dd></div>
+                  <div class="y"><dt>UK</dt><dd>Nationwide</dd></div>
+                </dl>
+              </div>
+            </article>
           </div>
-          <div class="pgrp"><div class="phdr">India</div>
-            <div class="prow"><span class="pn">data.gov.in</span><span class="pc">181,444</span></div>
-            <div class="prow"><span class="pn">Tamil Nadu</span><span class="pc">19,580</span></div>
-            <div class="prow"><span class="pn">Karnataka</span><span class="pc">7,752</span></div>
-            <div class="prow"><span class="pn" style="color: var(--faint)">…and 9 more</span><span class="pc"></span></div>
+
+          <div class="qm-bar">
+            <div class="qm-key" aria-hidden="true">
+              <span><i class="y"></i>Everywhere</span>
+              <span><i class="p"></i>In some places</span>
+              <span><i class="n"></i>Not available</span>
+            </div>
+            <button type="button" class="btn btn--quiet btn--small qm-toggle" id="qm-toggle" aria-expanded="false" aria-controls="qm-grid">
+              <span>Show coverage</span>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" /></svg>
+            </button>
           </div>
-          <div class="pgrp"><div class="phdr">United Kingdom</div>
-            <div class="prow"><span class="pn">data.gov.uk</span><span class="pc">60,037</span></div>
-            <div class="prow"><span class="pn">ONS Geography</span><span class="pc">3,502</span></div>
-            <div class="prow"><span class="pn">London Datastore</span><span class="pc">1,309</span></div>
-            <div class="prow"><span class="pn" style="color: var(--faint)">…and 3 more</span><span class="pc"></span></div>
-          </div>
-          <div class="pgrp"><div class="phdr">France</div>
-            <div class="prow"><span class="pn">data.gouv.fr</span><span class="pc">75,158</span></div>
-            <div class="prow"><span class="pn">Paris Open Data</span><span class="pc">486</span></div>
-            <div class="prow"><span class="pn" style="color: var(--faint)">…and 11 more</span><span class="pc"></span></div>
-          </div>
-          <div class="pgrp"><div class="phdr">Canada</div>
-            <div class="prow"><span class="pn">open.canada.ca</span><span class="pc">48,281</span></div>
-            <div class="prow"><span class="pn">British Columbia</span><span class="pc">3,364</span></div>
-            <div class="prow"><span class="pn">City of Toronto</span><span class="pc">556</span></div>
-            <div class="prow"><span class="pn" style="color: var(--faint)">…and 35 more</span><span class="pc"></span></div>
-          </div>
-          <div class="pgrp"><div class="phdr">Japan</div>
-            <div class="prow"><span class="pn">BODIK</span><span class="pc">18,631</span></div>
-            <div class="prow"><span class="pn">e-Gov (national)</span><span class="pc">18,828</span></div>
-            <div class="prow"><span class="pn">Tokyo Metropolitan</span><span class="pc">9,678</span></div>
-          </div>
-          <div class="pgrp"><div class="phdr">New Zealand</div>
-            <div class="prow"><span class="pn">data.govt.nz</span><span class="pc">33,410</span></div>
-            <div class="prow"><span class="pn">Auckland Council</span><span class="pc">235</span></div>
-            <div class="prow"><span class="pn" style="color: var(--faint)">…and 3 more</span><span class="pc"></span></div>
-          </div>
-          <div class="pgrp"><div class="phdr">Latin America</div>
-            <div class="prow"><span class="pn">Colombia</span><span class="pc">8,469</span></div>
-            <div class="prow"><span class="pn">Chile</span><span class="pc">3,175</span></div>
-            <div class="prow"><span class="pn">Argentina</span><span class="pc">1,287</span></div>
-          </div>
-          <div class="pgrp"><div class="phdr">Pacific</div>
-            <div class="prow"><span class="pn">Pacific Data Hub</span><span class="pc">15,919</span></div>
-            <div class="prow"><span class="pn">New Caledonia</span><span class="pc">385</span></div>
-          </div>
-          <div class="pgrp"><div class="phdr">And more</div>
-            <div class="prow"><span class="pn">Ireland</span><span class="pc">22,940</span></div>
-            <div class="prow"><span class="pn">Netherlands</span><span class="pc">20,841</span></div>
-            <div class="prow"><span class="pn">Switzerland</span><span class="pc">16,213</span></div>
-            <div class="prow"><span class="pn">Singapore</span><span class="pc">4,665</span></div>
-            <div class="prow"><span class="pn">Spain, Belgium, Finland, Portugal…</span><span class="pc"></span></div>
+          <script>
+            (function () {
+              var b = document.getElementById('qm-toggle');
+              var s = document.getElementById('quick-maps');
+              b.addEventListener('click', function () {
+                var open = s.classList.toggle('qm-compact') === false;
+                b.setAttribute('aria-expanded', String(open));
+                b.querySelector('span').textContent = open ? 'Hide coverage' : 'Show coverage';
+              });
+            })();
+          </script>
+          <p class="qm-more">
+            Parcels, land use or zoning reach 46 of the 50 largest US cities, and 33 have all three.
+            <span class="muted">Coverage as at 15 November 2026.</span>
+          </p>
+          <div class="after">
+            <a class="btn" data-app="/#signup">Try Quick maps free</a>
+            <p>Search any place and see what’s there.</p>
           </div>
         </div>
-        <p class="sub" style="margin-top: 22px; font-size: 15px">
-          …and new portals added regularly. <span style="color: var(--faint)">Counts as at 8 November 2026, read live from each portal.</span>
-        </p>
-        <div class="cta-row" style="margin-top: 26px">
-          <a class="btn ghost" href="/portals/">Explore all 298 portals</a>
-          <span class="sub" style="align-self: center; font-size: 15px">Live dataset counts, licences, and top publishers for each.</span>
-        </div>
-        <!-- connected-data:end -->
-      </div>
-    </section>
+      </section>
 
-    <!-- Examples -->
-    <section id="examples">
-      <div class="wrap">
-        <h2>Real data you can explore right now.</h2>
-        <p class="sub" style="margin-top: 6px; margin-bottom: 26px">
-          Open any of these in Vizzie, <b>no sign-up needed</b>. Pan, filter,
-          and edit the maps and charts to get a feel for it.
-        </p>
-        <div class="grid g3">
-          <a class="card example" data-app="/#example=vancouver-street-trees">
+      <!-- Stage 3: Share. The examples are published Vizzie projects, open without an account. -->
+      <section id="examples" class="section">
+        <div class="container">
+          <div class="stage-head">
+            <h2>3. Share</h2>
+            <p class="lead">Real data you can explore right now.</p>
+          </div>
+          <div class="stage-intro-wrap">
+            <p class="stage-intro">
+              Open any of these in Vizzie, <b>no sign-up needed</b>. Pan, filter,
+              and edit the maps and charts to get a feel for it.
+            </p>
+          </div>
+          <a class="ex-lead card example" data-app="/#example=vancouver-street-trees">
             <img class="ex-img" src="/examples/vancouver-street-trees.webp" width="640" height="560" alt="" loading="lazy" />
-            <h3>Street trees</h3>
-            <span class="place">Vancouver</span>
-            <p>150,000+ street trees by genus, size, and location, mapped live in 3D.</p>
+            <div class="ex-text">
+              <h3>Street trees</h3>
+              <span class="place">Vancouver</span>
+              <p>150,000+ street trees by genus, size, and location, mapped live in 3D.</p>
+              <span class="go">Open it in Vizzie</span>
+            </div>
           </a>
-          <a class="card example" data-app="/#example=nyc-collisions">
+        </div>
+        <ul class="rail" tabindex="0" aria-label="More examples to open in Vizzie">
+          <li><a class="card example" data-app="/#example=nyc-collisions">
             <img class="ex-img" src="/examples/nyc-collisions.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>Vehicle collisions</h3>
-            <span class="place">New York</span>
+            <h3>Vehicle collisions</h3><span class="place">New York</span>
             <p>Every recent NYC crash as a heatmap, with people injured by borough and leading causes.</p>
-          </a>
-          <a class="card example" data-app="/#example=paris-cool-islands">
+          </a></li>
+          <li><a class="card example" data-app="/#example=paris-cool-islands">
             <img class="ex-img" src="/examples/paris-cool-islands.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>Cool islands</h3>
-            <span class="place">Paris</span>
-            <p>The city's green refuges as shaded areas, by type of space and their share of tall vegetation.</p>
-          </a>
-          <a class="card example" data-app="/#example=boston-sea-level-rise">
+            <h3>Cool islands</h3><span class="place">Paris</span>
+            <p>The city’s green refuges as shaded areas, by type of space and their share of tall vegetation.</p>
+          </a></li>
+          <li><a class="card example" data-app="/#example=boston-sea-level-rise">
             <img class="ex-img" src="/examples/boston-sea-level-rise.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>Sea level rise &amp; social vulnerability</h3>
-            <span class="place">Boston</span>
+            <h3>Sea level rise &amp; social vulnerability</h3><span class="place">Boston</span>
             <p>The coastline under 9 and 36 inches of rise, over the neighbourhoods least able to absorb it.</p>
-          </a>
-          <a class="card example" data-app="/#example=sf-film">
+          </a></li>
+          <li><a class="card example" data-app="/#example=sf-film">
             <img class="ex-img" src="/examples/sf-film.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>Film locations</h3>
-            <span class="place">San Francisco</span>
+            <h3>Film locations</h3><span class="place">San Francisco</span>
             <p>Where the movies were shot, by production company and neighbourhood.</p>
-          </a>
-          <a class="card example" data-app="/#example=tokyo-ward-land-use">
+          </a></li>
+          <li><a class="card example" data-app="/#example=tokyo-ward-land-use">
             <img class="ex-img" src="/examples/tokyo-ward-land-use.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>Land use by ward</h3>
-            <span class="place">Tokyo</span>
-            <p>How the 23 special wards divide their land, shaded by the share given over to housing — a table with no geometry, joined to ward boundaries.</p>
-          </a>
-          <a class="card example" data-app="/#example=nsw-ev-charging">
+            <h3>Land use by ward</h3><span class="place">Tokyo</span>
+            <p>How the 23 special wards divide their land, shaded by the share given over to housing: a table with no geometry, joined to ward boundaries.</p>
+          </a></li>
+          <li><a class="card example" data-app="/#example=nsw-ev-charging">
             <img class="ex-img" src="/examples/nsw-ev-charging.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>EV charging network</h3>
-            <span class="place">New South Wales</span>
+            <h3>EV charging network</h3><span class="place">New South Wales</span>
             <p>Every public charging site by the network that runs it, raised off the map by how many plugs it carries.</p>
-          </a>
-          <a class="card example" data-app="/#example=vic-road-crashes">
+          </a></li>
+          <li><a class="card example" data-app="/#example=vic-road-crashes">
             <img class="ex-img" src="/examples/vic-road-crashes.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>Road crashes 2023–2025</h3>
-            <span class="place">Victoria</span>
+            <h3>Road crashes, 2023 to 2025</h3><span class="place">Victoria</span>
             <p>A 200,000-row crash file streamed live, by collision type, day of the week and severity.</p>
-          </a>
-          <a class="card example" data-app="/#example=us-population-by-county">
+          </a></li>
+          <li><a class="card example" data-app="/#example=us-population-by-county">
             <img class="ex-img" src="/examples/us-population-by-county.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>Population by county</h3>
-            <span class="place">United States</span>
-            <p>The 2020 census for every county — a table keyed by GEOID with no geometry, joined to county boundaries.</p>
-          </a>
-          <a class="card example" data-app="/#example=copenhagen-cycle-network">
+            <h3>Population by county</h3><span class="place">United States</span>
+            <p>The 2020 census for every county: a table keyed by GEOID with no geometry, joined to county boundaries.</p>
+          </a></li>
+          <li><a class="card example" data-app="/#example=copenhagen-cycle-network">
             <img class="ex-img" src="/examples/copenhagen-cycle-network.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>The cycle network</h3>
-            <span class="place">Copenhagen</span>
-            <p>Every segment of the world’s most-copied cycle network, drawn as lines by route type — and which of it is built rather than only planned.</p>
-          </a>
-          <a class="card example" data-app="/#example=sweden-summer-houses">
+            <h3>The cycle network</h3><span class="place">Copenhagen</span>
+            <p>Every segment of the world’s most-copied cycle network, drawn as lines by route type, and which of it is built rather than only planned.</p>
+          </a></li>
+          <li><a class="card example" data-app="/#example=sweden-summer-houses">
             <img class="ex-img" src="/examples/sweden-summer-houses.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>Summer houses by municipality</h3>
-            <span class="place">Sweden</span>
-            <p>634,000 fritidshus across 290 municipalities — a national statistics database with no geometry at all, joined to municipal boundaries.</p>
-          </a>
-          <a class="card example" data-app="/#example=india-village-infrastructure">
+            <h3>Summer houses by municipality</h3><span class="place">Sweden</span>
+            <p>634,000 fritidshus across 290 municipalities: a national statistics database with no geometry at all, joined to municipal boundaries.</p>
+          </a></li>
+          <li><a class="card example" data-app="/#example=india-village-infrastructure">
             <img class="ex-img" src="/examples/india-village-infrastructure.webp" width="640" height="400" alt="" loading="lazy" />
-            <h3>Village infrastructure by district</h3>
-            <span class="place">India</span>
-            <p>The share of villages in each district still without tap water, from the Mission Antyodaya rural survey — matched to district boundaries by name, not by code.</p>
-          </a>
+            <h3>Village infrastructure by district</h3><span class="place">India</span>
+            <p>The share of villages in each district still without tap water, from the Mission Antyodaya rural survey, matched to district boundaries by name, not by code.</p>
+          </a></li>
+        </ul>
+        <div class="container">
+          <p class="rail-hint">Eleven more examples. Scroll sideways, or focus the row and use the arrow keys.</p>
         </div>
-        <p class="sub" style="margin-top: 28px">
-          All of this data is already public and free. Vizzie makes it usable:
-          connected in real time, mapped, and ready to share.
-        </p>
-      </div>
-    </section>
+      </section>
 
-    <!-- Mission / values -->
-    <section id="mission">
-      <div class="wrap">
-        <div class="kicker">Our Mission</div>
-        <h2 style="margin-bottom: 28px">Public data belongs to everyone. So should the power to use it.</h2>
-        <p class="mission-prose">
-          Make public data usable by anyone, closing the tools-and-expertise divide.
-          Help non-specialists and mission-driven organisations put data to work.
-          Champion open data.
-        </p>
-        <p class="sub" style="margin-top: 18px">Aligned with the <a href="https://opendatacharter.org/principles/" target="_blank" rel="noopener noreferrer" style="color: var(--brand-text); text-decoration: none">Open Data Charter</a>.</p>
-      </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="final">
-      <div class="wrap"><div class="final-grid">
-        <div>
-          <h2>Be one of the first to use Vizzie.</h2>
-          <p class="sub">We're welcoming early users and would love your feedback. Create a free account, or say hello.</p>
-          <div class="cta-row">
-            <a class="btn" data-app="/#signup">Sign up free</a>
-            <a class="btn ghost" data-app="/">Log in</a>
+      <!-- Mission / values -->
+      <section id="mission" class="section mission">
+        <div class="container grid12">
+          <h2>Our mission</h2>
+          <div class="body">
+            <p class="statement">Public data belongs to everyone. So should the power to use it.</p>
+            <p>
+              Make public data usable by anyone, closing the tools-and-expertise divide.
+              Help non-specialists and mission-driven organisations put data to work.
+              Champion open data.
+            </p>
+            <p class="charter">Aligned with the <a class="textlink" href="https://opendatacharter.org/principles/" target="_blank" rel="noopener noreferrer">Open Data Charter</a>.</p>
           </div>
-          <p class="sub" style="margin-top: 16px">Questions? Email <a href="mailto:hello@vizzie.org" style="color: var(--brand-text); text-decoration: none">hello@vizzie.org</a>.</p>
         </div>
-        <figure class="final-shot">
-          <img src="/features/sketch-ipad-1400.webp"
-               srcset="/features/sketch-ipad-800.webp 800w, /features/sketch-ipad-1400.webp 1400w"
-               sizes="(max-width: 820px) 100vw, 600px"
-               width="1400" height="939" loading="lazy"
-               alt="A hand with a stylus drawing white circles, an arrow and a note over Vizzie's Boston sea-level-rise map on an iPad">
-        </figure>
-      </div></div>
-    </section>
+      </section>
 
-    <!-- Footer -->
-    <footer class="site">
-      <div class="wrap">
-        <div class="brand">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <polygon points="12,2 22,7 12,12 2,7" fill="#D32B96" />
-            <polyline points="2,12 12,17 22,12" stroke="#8A93A2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-            <polyline points="2,17 12,22 22,17" stroke="#5B6472" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span class="copy">© 2026 Vizzie · Basemap © OpenStreetMap contributors</span>
+      <!-- Final CTA -->
+      <section class="close section--s final">
+        <div class="container">
+          <div>
+            <h2>Be one of the first to use Vizzie.</h2>
+            <p>We’re welcoming early users and would love your feedback. Create a free account, or say hello.</p>
+            <div class="actions">
+              <a class="btn" data-app="/#signup">Sign up free</a>
+              <a class="btn btn--quiet" data-app="/">Log in</a>
+            </div>
+            <p>Questions? Email <a class="textlink" href="mailto:hello@vizzie.org">hello@vizzie.org</a>.</p>
+          </div>
+          <figure class="final-shot">
+            <img src="/features/sketch-ipad-1400.webp"
+                 srcset="/features/sketch-ipad-800.webp 800w, /features/sketch-ipad-1400.webp 1400w"
+                 sizes="(max-width: 60rem) 100vw, 760px"
+                 width="1400" height="939" loading="lazy"
+                 alt="A hand with a stylus drawing white circles, an arrow and a note over Vizzie’s Boston sea-level-rise map on an iPad">
+          </figure>
         </div>
-        <div class="links">
-          <a href="/portals/">Open data portals</a>
-          <a href="mailto:hello@vizzie.org">hello@vizzie.org</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="data-deletion.html">Data deletion</a>
+      </section>
+    </main>
+
+    <footer class="foot site">
+      <div class="container">
+        <p class="closing">All of this data is already public and free. Vizzie makes it usable: connected in real time, mapped, and ready to share.</p>
+        <div class="foot-row">
+          <div class="legal">
+            <svg class="mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+              <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="copy">© 2026 Vizzie. Basemap © OpenStreetMap contributors.</span>
+          </div>
+          <nav class="foot-links" aria-label="Footer">
+            <a href="/portals/">Open data portals</a>
+            <a href="mailto:hello@vizzie.org">hello@vizzie.org</a>
+            <a href="/terms.html">Terms</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/data-deletion.html">Data deletion</a>
+          </nav>
         </div>
       </div>
     </footer>
 
-    <!-- Video Tutorials: eleven short tutorials on R2 beside the intro video (a plain
-         <video src> needs no CORS). Captions are burned into the picture. The same
-         list is in the app's projects page (src/features/learn/tutorials.ts). -->
+    <!-- Video Tutorials: eleven short tutorials on R2 beside the intro video. The same list
+         is in the app's projects page (src/features/learn/tutorials.ts). -->
     <dialog class="learn" id="learn" aria-labelledby="learn-title">
       <div class="lhead">
         <div>
@@ -1239,7 +667,7 @@
       </div>
       <div class="lbody">
         <div>
-          <video id="learn-video" controls playsinline preload="none"></video>
+          <video id="learn-video" controls playsinline preload="none" poster="https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/tutorials/v2/vizzie-tutorial-1-find-data.jpg"></video>
           <p class="lnow" id="learn-now"></p>
         </div>
         <ol id="learn-list"></ol>
@@ -1247,14 +675,14 @@
     </dialog>
     <script>
       (function () {
-        var BASE = "https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/tutorials/v3/";
+        var BASE = "https://pub-1ee30415ca43496abbc034bc48f48c5f.r2.dev/video/tutorials/v2/";
         var TUTORIALS = [
           { slug: "1-find-data", title: "Find data", length: "1:10", about: "Search a place, pick a portal and add a dataset to your project." },
           { slug: "2-make-a-map", title: "Make a map", length: "1:10", about: "Viz-it, then style the layer: column, colours, segments, opacity and basemap." },
           { slug: "3-add-charts", title: "Add charts", length: "0:51", about: "Pick columns, choose a chart, rename it and filter it to the map view." },
-          { slug: "4-sketch-and-notes", title: "Sketch and add notes", length: "0:53", about: "Circle an area and label it, on its own sketch layer." },
-          { slug: "5-present-with-frames", title: "Present with frames", length: "0:57", about: "Save views as frames, choose what each shows, reorder and present." },
-          { slug: "6-export-and-publish", title: "Export and publish", length: "0:49", about: "Download a picture, or publish a live map or a presentation as a link." },
+          { slug: "4-sketch-and-notes", title: "Sketch and add notes", length: "0:53", about: "Circles and notes, kept on their own sketch layer." },
+          { slug: "5-present-with-frames", title: "Present with frames", length: "0:58", about: "Save views as frames, choose what each shows, reorder and present." },
+          { slug: "6-export-and-publish", title: "Export and publish", length: "0:48", about: "Download a picture, or publish a live map or a presentation as a link." },
           { slug: "7-quick-maps-planning", title: "Quick maps: planning", length: "1:12", about: "Parcels, land use, zoning, transit stops and planning applications for a place." },
           { slug: "8-quick-maps-natural-systems-and-hazards", title: "Quick maps: natural systems and hazards", length: "1:14", about: "Shading, contours, waterways and parks; wildfire, flood, sea level rise and risk scores." },
           { slug: "9-quick-maps-census", title: "Quick maps: census", length: "1:03", about: "Census topics with a chart each, health and environment measures, and change over time." },
@@ -1285,7 +713,7 @@
           var t = TUTORIALS[i];
           video.src = BASE + "vizzie-tutorial-" + t.slug + ".mp4";
           video.poster = BASE + "vizzie-tutorial-" + t.slug + ".jpg";
-          now.innerHTML = "<b></b> · ";
+          now.innerHTML = "<b></b>: ";
           now.firstChild.textContent = t.title;
           now.appendChild(document.createTextNode(t.about));
           list.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
@@ -1307,8 +735,7 @@
     </script>
 
     <script>
-      // === Update this to your app's URL when it's deployed ===
-      // e.g. "https://app.vizzie.org" — then every Sign up / Log in button points there.
+      // Every Sign up / Log in button points at the app.
       var APP_URL = "https://app.vizzie.org";
       document.querySelectorAll("[data-app]").forEach(function (a) {
         a.setAttribute("href", APP_URL + (a.getAttribute("data-app") || ""));

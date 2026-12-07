@@ -85,9 +85,50 @@
         color: var(--muted);
       }
     </style>
+    <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <style>
+      /* Web-only, injected by tools/sync-legal.mjs: the legal pages on the site's tokens */
+      :root { --page: var(--color-paper); --surface: var(--color-paper-2); --ink: var(--color-ink); --hair: var(--color-rule); --warn: var(--color-part); }
+      header.nav { display: block; margin: 0; }
+      .wordmark .beta { font-style: normal; }
+      main { max-width: var(--container); margin-inline: auto; padding: var(--space-2xl) var(--gutter) var(--space-3xl); }
+      main > * { max-width: 48rem; }
+      main > header { display: none; }
+      main h1 { margin: 0 0 var(--space-sm); font-size: var(--text-display-s); line-height: 1.04; max-width: 22ch; }
+      main h2 { margin: var(--space-xl) 0 var(--space-xs); font-size: var(--text-xl); line-height: 1.2; letter-spacing: -0.01em; max-width: none; }
+      main h2 .n { margin-right: var(--space-xs); color: var(--color-muted); }
+      main p { margin-block: var(--space-sm); }
+      main li { margin-block: var(--space-2xs); }
+      main ul, main ol { padding-left: var(--space-lg); }
+      main a { color: var(--color-accent-text); text-decoration-color: color-mix(in oklab, var(--color-accent-text) 45%, transparent); text-underline-offset: 0.2em; }
+      main a:hover { text-decoration-color: currentColor; }
+      main hr { margin-block: var(--space-xl); }
+      .note { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); font-size: var(--text-sm); color: var(--color-ink-2); }
+      .callout { margin-block: var(--space-md); padding: var(--space-md) var(--space-lg); border-radius: var(--radius-card); background: color-mix(in oklab, var(--color-part) 8%, var(--color-paper-2)); }
+      .callout .lede { margin: 0 0 var(--space-2xs); font-size: var(--text-sm); letter-spacing: 0; text-transform: none; }
+      main nav.foot { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-xl); padding: 0; border-top: 0; font-size: var(--text-sm); }
+      main nav.foot a { margin-right: 0; }
+    </style>
     <script src="/analytics.js" defer></script>
   </head>
   <body>
+    <header class="nav site">
+      <div class="container">
+        <a class="wordmark" href="/" aria-label="Vizzie home">
+          <svg class="mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+            <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="word">Vizzie</span><span class="beta">beta</span>
+        </a>
+        <nav class="nav-actions" aria-label="Account">
+          <a class="navlink" data-app="/">Log in</a>
+          <a class="btn btn--quiet btn--small" data-app="/#signup">Sign up</a>
+        </nav>
+      </div>
+    </header>
     <main>
       <header>
         <span class="mark">VIZZIE</span><span class="beta">beta</span>
@@ -177,16 +218,15 @@
           assistant or a program uses the Vizzie API
           (<code>api.vizzie.org</code>), including through our MCP server, we
           receive what it sends: search words, place names and addresses, area
-          codes, points or shapes, and, when it makes or edits a map, the
-          map's titles and notes, and the codes and values, or the census topic
-          and place, in it. We don't receive the rest of your
-          conversation or your files. What the assistant's provider does with
-          your conversation, and with the answers we return, is covered by its
-          own privacy policy. We use the IP address a request comes from to
-          apply limits and prevent abuse. Often this is the assistant provider's
-          address, not yours. Our hosting provider's request logs record it. Our
-          usage counts hold a one-way keyed hash of it or, if you are signed in,
-          your account id.
+          codes, points or shapes, and, when it makes or edits a map, the map's
+          titles and notes, and the codes and values, or the census topic and
+          place, in it. We don't receive the rest of your conversation or your
+          files. What the assistant's provider does with your conversation, and
+          with the answers we return, is covered by its own privacy policy. We
+          use the IP address a request comes from to apply limits and prevent
+          abuse. Often this is the assistant provider's address, not yours. Our
+          hosting provider's request logs record it. Our usage counts hold a
+          one-way keyed hash of it or, if you are signed in, your account id.
         </li>
         <li>
           <strong>What assistants look for</strong> — so that we can add and
@@ -201,9 +241,9 @@
           please don't put any in a search.
         </li>
         <li>
-          <strong>Maps made through the API</strong> — a map made from a
-          table, a census topic and place, or a catchment is stored so that its
-          link works.
+          <strong>Maps made through the API</strong> — a map made from a table,
+          a census topic and place, or a catchment is stored so that its link
+          works.
           <strong
             >Anyone who has the link can open the map and see its data</strong
           >, so don't send personal or sensitive data. With each map we keep a
@@ -385,5 +425,33 @@
         <a href="mailto:privacy@vizzie.org">privacy@vizzie.org</a>.
       </p>
     </main>
+    <footer class="foot site">
+      <div class="container">
+        <div class="foot-row">
+          <div class="legal">
+            <svg class="mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon class="m1" points="12,2 22,7 12,12 2,7" />
+            <polyline class="m2" points="2,12 12,17 22,12" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline class="m3" points="2,17 12,22 22,17" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+            <span class="copy">© 2026 Vizzie. Basemap © OpenStreetMap contributors.</span>
+          </div>
+          <nav class="foot-links" aria-label="Footer">
+            <a href="/portals/">Open data portals</a>
+            <a href="mailto:hello@vizzie.org">hello@vizzie.org</a>
+            <a href="/terms.html">Terms</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/data-deletion.html">Data deletion</a>
+          </nav>
+        </div>
+        
+      </div>
+    </footer>
+    <script>
+      var APP_URL = "https://app.vizzie.org";
+      document.querySelectorAll("[data-app]").forEach(function (a) {
+        a.setAttribute("href", APP_URL + (a.getAttribute("data-app") || ""));
+      });
+    </script>
   </body>
 </html>
