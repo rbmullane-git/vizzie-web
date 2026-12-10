@@ -29,7 +29,7 @@ button,input,select{font:inherit}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);align-items:center;font-size:13px}
 .lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .sw{width:22px;height:14px;border-radius:3px;display:inline-block;position:relative;overflow:hidden}
-.sw.out::after,.seg.out::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.62) 0 4px,transparent 4px 9px)}
+.sw.out::after,.seg.out::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.5}
 .hint{color:var(--mute);flex-basis:100%;font-size:13px}
 .status{padding:8px max(4vw,16px);color:var(--mute);font-size:13px;min-height:1.4em}
 </style>
@@ -61,7 +61,7 @@ button,input,select{font:inherit}
 .lab{position:absolute;pointer-events:none;padding:4px 6px;color:#fff;font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1.2;
   text-shadow:0 1px 2px rgba(0,0,0,.55);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
 .lab.v{writing-mode:vertical-rl;-webkit-line-clamp:2;padding:6px 4px}
-.lab.out{color:#1b1f1d;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.lab.out{color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
 </style>
 <div class="wrap"><div class="grid" id="grid"></div></div>
 
@@ -115,7 +115,7 @@ button,input,select{font:inherit}
     <label class="f">Where</label>
     <div class="seg2">
       <label><input type="radio" name="where" value="home" checked> At Bruce St (solid)</label>
-      <label><input type="radio" name="where" value="out"> Out (hatched)</label>
+      <label><input type="radio" name="where" value="out"> Out (lighter)</label>
     </div>
     <label class="f">Who's in, and when</label>
     <div id="fams"></div>
