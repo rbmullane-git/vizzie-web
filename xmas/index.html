@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruce St Christmas planner</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, practical family noticeboard
+   IDEA: a wall calendar on the fridge, coloured ribbons for each family
+   PICTURE: the planner grid itself, bands widening as families join
+   COLOUR and TYPE: pine green band, white sheet, five family colours; Figtree
+   LAYOUT: title band, legend, scrolling grid with sticky slot labels */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1b1f1d,#e9eeeb);--mute:light-dark(#66706b,#9aa59f);--line:light-dark(#e3e7e5,#2a312d);--alt:light-dark(#f6f8f7,#171c19);--pine:#0f3d2e;--row:74px;--day:176px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--pine);color:#fff;padding:20px max(4vw,16px) 16px}
+.top h1{margin:0;font-size:clamp(26px,5vw,38px);line-height:1.05;font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;color:#cfe3da;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);align-items:center;font-size:13px}
+.lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{width:22px;height:14px;border-radius:3px;display:inline-block;position:relative;overflow:hidden}
+.sw.out::after,.seg.out::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.62) 0 4px,transparent 4px 9px)}
+.hint{color:var(--mute);flex-basis:100%;font-size:13px}
+.status{padding:8px max(4vw,16px);color:var(--mute);font-size:13px;min-height:1.4em}
+</style>
+<header class="top">
+  <h1>Bruce St Christmas planner</h1>
+  <p>Sat 19 Dec to Sat 2 Jan · tap an empty slot to add, tap a band to edit</p>
+</header>
+<div class="legend" id="legend"></div>
+<div class="status" id="status">Loading the plan…</div>
+
+<style>
+.wrap{overflow-x:auto;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.grid{display:grid;grid-template-columns:78px repeat(15,var(--day));width:max-content}
+.corner,.dh{position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line);padding:8px 6px;height:52px}
+.corner{left:0;z-index:4}
+.dh{text-align:center;border-left:1px solid var(--line)}
+.dh b{display:block;font-size:15px}.dh span{font-size:12px;color:var(--mute)}
+.dh.xmas b{color:#b3261e}
+.slots{position:sticky;left:0;background:var(--bg);z-index:2;border-right:1px solid var(--line)}
+.sl{height:var(--row);padding:8px 8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.sl b{display:block}.sl span{color:var(--mute);font-size:12px;white-space:nowrap}
+.col{position:relative;height:calc(var(--row)*5);border-left:1px solid var(--line);cursor:copy;
+  background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--row) - 1px),var(--line) calc(var(--row) - 1px) var(--row))}
+.col:nth-child(even){background-color:var(--alt)}
+.seg{position:absolute;display:flex;cursor:pointer;overflow:hidden;padding:0;border:0;margin:0}
+.seg i{flex:1;display:block}
+.seg.t{border-top-left-radius:7px;border-top-right-radius:7px;margin-top:3px}
+.seg.b{border-bottom-left-radius:7px;border-bottom-right-radius:7px;margin-bottom:3px}
+.lab{position:absolute;pointer-events:none;padding:4px 6px;color:#fff;font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1.2;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+.lab.v{writing-mode:vertical-rl;-webkit-line-clamp:2;padding:6px 4px}
+.lab.out{color:#1b1f1d;text-shadow:0 0 3px #fff,0 0 3px #fff}
+</style>
+<div class="wrap"><div class="grid" id="grid"></div></div>
+
+<style>
+.lifts{padding:22px max(4vw,16px) 40px;max-width:900px}
+.lifts h2{margin:0;font-size:22px;line-height:1.1}
+.lifts .sub{margin:4px 0 12px;color:var(--mute);font-size:14px}
+.lift{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:center;width:100%;text-align:left;
+  padding:10px 12px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;min-height:52px}
+.lift:hover{background:var(--alt)}
+.lift .when{font-weight:600;font-size:14px}.lift .what{font-size:14px}
+.lift .k{display:block;font-size:12px;color:var(--mute)}
+.lift .p{font-size:14px}.lift .miss{color:#b3261e;font-weight:600}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;margin-left:6px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+@media(max-width:600px){.lift{grid-template-columns:1fr 1fr}.lift .when,.lift .what{grid-column:1/-1}}
+.gml{display:block;font-weight:400;margin-top:2px}
+</style>
+<section class="lifts"><h2>GM's lifts</h2><p class="sub" id="liftSub"></p><div id="lifts"></div></section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(10,20,15,.45);display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}
+.dlg.on{display:flex}
+.card{background:var(--bg);color:var(--ink);border-radius:14px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.card h2{margin:0 0 12px;font-size:20px}
+.card label.f{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.card input[type=text]{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.seg2{display:flex;gap:8px}.seg2 label{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px;cursor:pointer}
+.fam{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.fam .nm{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
+.fam input[type=checkbox]{width:22px;height:22px}
+.fam .rg{grid-column:1/-1;display:none;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+.fam.on .rg{display:flex}
+.fam select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;max-width:100%}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.del{color:#b3261e;margin-right:auto}.btn.del.sure{background:#b3261e;color:#fff;border-color:#b3261e}
+.btn:focus-visible,.seg:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.gm{display:none;border-top:1px solid var(--line);padding-top:2px}.gm.on{display:block}
+.gmr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gmr label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.gmr input{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+@media(max-width:420px){.gmr{grid-template-columns:1fr}}
+.err{color:#b3261e;font-size:13px;min-height:1.2em;margin-top:8px}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <form class="card" id="form">
+    <h2 id="dlgT">Activity</h2>
+    <label class="f" for="fTitle">What's happening</label>
+    <input type="text" id="fTitle" placeholder="e.g. Beach, Xmas Eve dinner" autocomplete="off">
+    <label class="f">Where</label>
+    <div class="seg2">
+      <label><input type="radio" name="where" value="home" checked> At Bruce St (solid)</label>
+      <label><input type="radio" name="where" value="out"> Out (hatched)</label>
+    </div>
+    <label class="f">Who's in, and when</label>
+    <div id="fams"></div>
+    <div class="gm" id="gmBox"><label class="f">GM's lifts</label><div class="gmr"><label>Pick-up by<input type="text" id="fUp" list="who" placeholder="Who collects GM" autocomplete="off"></label><label>Drop-off by<input type="text" id="fDown" list="who" placeholder="Who takes GM home" autocomplete="off"></label></div></div><datalist id="who"></datalist>
+    <div class="err" id="err"></div>
+    <div class="acts">
+      <button type="button" class="btn del" id="bDel">Delete</button>
+      <button type="button" class="btn" id="bCancel">Cancel</button>
+      <button type="submit" class="btn pri">Save</button>
+    </div>
+  </form>
+</div>
+
+<style>
+.gate{position:fixed;inset:0;background:var(--pine);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+.gate.on{display:flex}
+.gate form{background:var(--bg);color:var(--ink);border-radius:14px;padding:24px;width:min(380px,100%);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.gate h2{margin:0 0 4px;font-size:24px;line-height:1.1}.gate p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.gate input{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.gate .btn{width:100%}
+</style>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <form id="gateForm">
+    <h2 id="gateT">Bruce St Christmas planner</h2>
+    <p>Enter the family password to see and edit the plan.</p>
+    <input type="password" id="gatePw" autocomplete="current-password" aria-label="Password">
+    <button type="submit" class="btn pri">Open planner</button>
+    <div class="err" id="gateErr"></div>
+  </form>
+</div>
+
+<script>
+{
+// After deploying the Apps Script web app, paste its URL here (it ends in /exec).
+const API_URL='https://script.google.com/macros/s/AKfycbySpjoYqiipTKTdDMzdZRyghW6wvK8pL5BjFRrt2Dg7yDocgYPBVuwj2V1rOGHbtMcP/exec';
+const FAM=[{k:'JM',n:'James-Mullane',c:'#2F6DB5',w:2},{k:'KM',n:'Kav-Mullane',c:'#2E8B57',w:2},{k:'UG',n:'Ugwuanyi',c:'#D9822B',w:2},{k:'GM',n:'GM',c:'#6A3D9A',w:1},{k:'DM',n:'DM',c:'#B07BD8',w:1}];
+const DAYS=[['Sat',19,'Dec'],['Sun',20,'Dec'],['Mon',21,'Dec'],['Tue',22,'Dec'],['Wed',23,'Dec'],['Thu',24,'Dec'],['Fri',25,'Dec'],['Sat',26,'Dec'],['Sun',27,'Dec'],['Mon',28,'Dec'],['Tue',29,'Dec'],['Wed',30,'Dec'],['Thu',31,'Dec'],['Fri',1,'Jan'],['Sat',2,'Jan']];
+const SLOTS=[['Morning','7–10:30'],['Day','10:30–2'],['Afternoon','2–5'],['Dinner','5–8'],['Night','8–11']];
+const N=DAYS.length*5,U=FAM.reduce((t,f)=>t+f.w,0),P=100/U;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slotName=a=>`${DAYS[Math.floor(a/5)][0]} ${DAYS[Math.floor(a/5)][1]} · ${SLOTS[a%5][0]}`;
+let acts=[],editing=null,data_gm={},pw='';
+try{pw=localStorage.getItem('bruceStPw')||''}catch(e){}
+async function api(body){
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,pw})});
+  if(!r.ok)throw new Error('server error '+r.status);
+  return r.json();
+}
+
+$('legend').innerHTML=FAM.map(f=>`<span class="lg"><span class="sw" style="background:${f.c}"></span>${f.n}</span>`).join('')+
+  `<span class="lg"><span class="sw" style="background:#888"></span>At Bruce St</span><span class="lg"><span class="sw out" style="background:#888"></span>Out</span>`+
+  `<span class="hint">A band gets wider as more families join an activity.</span>`;
+
+function valid(a){
+  if(!a||typeof a.title!=='string'||typeof a.members!=='object'||!a.members)return false;
+  return true;
+}
+function rangeOf(m){const v=Array.isArray(m)&&m.length===2?[+m[0],+m[1]]:null;if(!v||isNaN(v[0])||isNaN(v[1]))return null;return [Math.max(0,Math.min(v[0],v[1])),Math.min(N-1,Math.max(v[0],v[1]))]}
+function present(a,abs){return FAM.filter(f=>{const r=rangeOf(a.members[f.k]);return r&&abs>=r[0]&&abs<=r[1]})}
+function span(a){let lo=N,hi=-1;for(const f of FAM){const r=rangeOf(a.members[f.k]);if(r){lo=Math.min(lo,r[0]);hi=Math.max(hi,r[1])}}return [lo,hi]}
+
+function render(){
+  let h='<div class="corner"></div>'+DAYS.map(d=>`<div class="dh${d[1]===24||d[1]===25?' xmas':''}"><b>${d[0]} ${d[1]}</b><span>${d[2]}</span></div>`).join('');
+  h+='<div class="slots">'+SLOTS.map(s=>`<div class="sl"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')+'</div>';
+  const sorted=acts.filter(valid).map(a=>({a,s:span(a)})).filter(x=>x.s[1]>=0).sort((x,y)=>x.s[0]-y.s[0]||(y.s[1]-y.s[0])-(x.s[1]-x.s[0]));
+  for(let d=0;d<DAYS.length;d++){
+    const occ=[0,1,2,3,4].map(()=>Array(U).fill(false));
+    let segs='',labs='';
+    for(const {a,s} of sorted){
+      if(s[1]<d*5||s[0]>d*5+4)continue;
+      const rows=[];
+      for(let r=0;r<5;r++){const p=present(a,d*5+r);if(p.length)rows.push({r,p,w:p.reduce((t,f)=>t+f.w,0)})}
+      if(!rows.length)continue;
+      let off=-1;
+      for(let o=0;o<U&&off<0;o++){if(rows.every(x=>{if(o+x.w>U)return false;for(let i=0;i<x.w;i++)if(occ[x.r][o+i])return false;return true}))off=o}
+      if(off<0)off=0;
+      rows.forEach(x=>{for(let i=0;i<x.w;i++)if(off+i<U)occ[x.r][off+i]=true});
+      const out=!!a.out,ttl=esc(a.title);
+      for(const x of rows){
+        const abs=d*5+x.r,t=!present(a,abs-1).length||abs%5===0&&false,b=!present(a,abs+1).length;
+        const prevSame=x.r>0&&rows.some(y=>y.r===x.r-1),nextSame=rows.some(y=>y.r===x.r+1);
+        const cls=`seg${out?' out':''}${!present(a,abs-1).length?' t':''}${!present(a,abs+1).length?' b':''}`;
+        segs+=`<button type="button" class="${cls}" data-id="${esc(a.id)}" title="${ttl}" aria-label="${ttl}, ${esc(x.p.map(f=>f.n).join(', '))}" style="top:calc(var(--row)*${x.r});height:var(--row);left:${off*P}%;width:${x.w*P}%">${x.p.map(f=>`<i style="flex:${f.w};background:${f.c}"></i>`).join('')}</button>`;
+        if(!prevSame){
+          let n=1;while(rows.some(y=>y.r===x.r+n))n++;
+          const w=x.w,cont=abs>0&&present(a,abs-1).length&&x.r===0;
+          let gmIn=false;for(let k=0;k<n;k++){const y=rows.find(z=>z.r===x.r+k);if(y&&y.p.some(f=>f.k==='GM'))gmIn=true}
+          const gl=gmIn?`<span class="gml">GM ↑ ${esc(a.gmUp||'?')} ↓ ${esc(a.gmDown||'?')}</span>`:'';
+          labs+=`<div class="lab${w<=2?' v':''}${out?' out':''}" style="top:calc(var(--row)*${x.r});height:calc(var(--row)*${n});left:${off*P}%;width:${w*P}%">${cont?'↳ ':''}${ttl}${gl}</div>`;
+        }
+      }
+    }
+    h+=`<div class="col" data-d="${d}">${segs}${labs}</div>`;
+  }
+  $('grid').innerHTML=h;
+  const gm=acts.filter(valid).map(a=>({a,r:rangeOf(a.members.GM)})).filter(x=>x.r).sort((x,y)=>x.r[0]-y.r[0]);
+  const need=gm.reduce((t,x)=>t+(x.a.gmUp?0:1)+(x.a.gmDown?0:1),0);
+  $('liftSub').textContent=gm.length?(need?`${need} lift${need>1?'s':''} still need${need>1?'':'s'} someone. Tap a row to fill it in.`:'Every lift has someone.'):'GM has no activities yet.';
+  const who=(v,t)=>v?`<span class="p">${esc(v)}</span>`:`<span class="p miss">Needed</span>`;
+  $('lifts').innerHTML=gm.map(({a,r})=>`<button type="button" class="lift" data-id="${esc(a.id)}"><span class="when">${esc(slotName(r[0]))}</span><span class="what">${esc(a.title)}<span class="chip">${a.out?'Out':'Bruce St'}</span></span><span><span class="k">Pick-up · ${esc(slotName(r[0]))}</span>${who(a.gmUp)}</span><span><span class="k">Drop-off · ${esc(slotName(r[1]))}</span>${who(a.gmDown)}</span></button>`).join('');
+}
+$('lifts').addEventListener('click',e=>{const b=e.target.closest('.lift');if(!b)return;const a=acts.find(x=>x.id===b.dataset.id);if(a)openDlg(a)});
+const gmSync=()=>$('gmBox').classList.toggle('on',document.querySelector('.fam[data-k=GM] input').checked);
+
+const opts=Array.from({length:N},(_,a)=>`<option value="${a}">${esc(slotName(a))}</option>`).join('');
+$('fams').innerHTML=FAM.map(f=>`<div class="fam" data-k="${f.k}"><label class="nm"><input type="checkbox"><span class="sw" style="background:${f.c}"></span>${f.n}</label><span></span>
+  <div class="rg">from <select class="fr" aria-label="${f.n} from">${opts}</select> to <select class="to" aria-label="${f.n} to">${opts}</select></div></div>`).join('');
+let lastRange=[0,0];
+for(const el of document.querySelectorAll('.fam')){
+  const cb=el.querySelector('input'),fr=el.querySelector('.fr'),to=el.querySelector('.to');
+  cb.addEventListener('change',()=>{el.classList.toggle('on',cb.checked);gmSync();if(cb.checked){fr.value=lastRange[0];to.value=lastRange[1]}});
+  fr.addEventListener('change',()=>{if(+to.value<+fr.value)to.value=fr.value;lastRange=[+fr.value,+to.value]});
+  to.addEventListener('change',()=>{if(+to.value<+fr.value)fr.value=to.value;lastRange=[+fr.value,+to.value]});
+}
+function openDlg(a,abs){
+  editing=a||null;$('err').textContent='';
+  $('dlgT').textContent=a?'Edit activity':'New activity · '+slotName(abs);
+  $('fTitle').value=a?a.title:'';
+  document.querySelector(`input[name=where][value=${a&&a.out?'out':'home'}]`).checked=true;
+  lastRange=a?span(a):[abs,abs];
+  for(const el of document.querySelectorAll('.fam')){
+    const r=a?rangeOf(a.members[el.dataset.k]):null,cb=el.querySelector('input');
+    cb.checked=!!r;el.classList.toggle('on',!!r);
+    el.querySelector('.fr').value=r?r[0]:lastRange[0];el.querySelector('.to').value=r?r[1]:lastRange[1];
+  }
+  $('fUp').value=a&&a.gmUp||'';$('fDown').value=a&&a.gmDown||'';gmSync();
+  const names=new Set(['James-Mullanes','Kav-Mullanes','Ugwuanyis','DM']);acts.forEach(x=>{if(x.gmUp)names.add(x.gmUp);if(x.gmDown)names.add(x.gmDown)});
+  $('who').innerHTML=[...names].map(v=>`<option value="${esc(v)}"></option>`).join('');
+  const del=$('bDel');del.style.display=a?'':'none';del.classList.remove('sure');del.textContent='Delete';
+  $('dlg').classList.add('on');setTimeout(()=>$('fTitle').focus(),50);
+}
+const closeDlg=()=>{$('dlg').classList.remove('on');editing=null};
+$('bCancel').addEventListener('click',closeDlg);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+
+$('grid').addEventListener('click',e=>{
+  const seg=e.target.closest('.seg');
+  if(seg){const a=acts.find(x=>x.id===seg.dataset.id);if(a)openDlg(a);return}
+  const col=e.target.closest('.col');if(!col)return;
+  if(!pw){showGate('');return}
+  const r=Math.min(4,Math.max(0,Math.floor((e.clientY-col.getBoundingClientRect().top)/(col.clientHeight/5))));
+  openDlg(null,+col.dataset.d*5+r);
+});
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const title=$('fTitle').value.trim();
+  const members={};
+  for(const el of document.querySelectorAll('.fam'))if(el.querySelector('input').checked){const a=+el.querySelector('.fr').value,b=+el.querySelector('.to').value;members[el.dataset.k]=[Math.min(a,b),Math.max(a,b)]}
+  if(!title){$('err').textContent='Give the activity a name.';return}
+  if(!Object.keys(members).length){$('err').textContent='Tick at least one family.';return}
+  if(members.GM){data_gm={gmUp:$('fUp').value.trim().slice(0,40),gmDown:$('fDown').value.trim().slice(0,40)}}else data_gm={};
+  const id=editing?editing.id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const data={title:title.slice(0,80),out:document.querySelector('input[name=where]:checked').value==='out',members,updated:Date.now(),...data_gm};
+  const sb=$('form').querySelector('[type=submit]');sb.disabled=true;sb.textContent='Saving…';
+  try{const j=await api({op:'set',id,data});if(j.error)throw new Error(j.error==='password'?'password not accepted':j.error);acts=j.acts||acts;render();closeDlg()}catch(err){$('err').textContent='Couldn’t save: '+(err&&err.message||'try again')}
+  finally{sb.disabled=false;sb.textContent='Save'}
+});
+$('bDel').addEventListener('click',async()=>{
+  const b=$('bDel');
+  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to delete';return}
+  try{const j=await api({op:'delete',id:editing.id});if(j.error)throw new Error(j.error);acts=j.acts||acts;render();closeDlg()}catch(err){$('err').textContent='Couldn’t delete: '+(err&&err.message||'try again')}
+});
+
+function setStatus(t){$('status').textContent=t}
+render();
+function showGate(msg){$('gateErr').textContent=msg||'';$('gate').classList.add('on');setTimeout(()=>$('gatePw').focus(),50)}
+let loading=false;
+async function load(quiet){
+  if(loading)return;loading=true;
+  if(!quiet)setStatus('Loading the plan…');
+  try{
+    const j=await api({op:'list'});
+    if(j.error==='password'){pw='';try{localStorage.removeItem('bruceStPw')}catch(e){}showGate('That password didn’t work.');setStatus('');return}
+    if(j.error)throw new Error(j.error);
+    try{localStorage.setItem('bruceStPw',pw)}catch(e){}
+    $('gate').classList.remove('on');
+    acts=Array.isArray(j.acts)?j.acts:[];
+    render();
+    setStatus(acts.length?'Shared plan · updates every 20 seconds':'No activities yet. Tap a slot to add one.');
+  }catch(err){setStatus('Couldn’t reach the shared plan. Check your connection and try again.')}
+  finally{loading=false}
+}
+$('gateForm').addEventListener('submit',e=>{e.preventDefault();pw=$('gatePw').value.trim();if(!pw){$('gateErr').textContent='Enter the password.';return}$('gateErr').textContent='Checking…';load()});
+if(API_URL.indexOf('https://script.google.com/')!==0){setStatus('This page isn’t connected to its Google Sheet yet.')}
+else if(pw)load();else showGate('');
+const poll=setInterval(()=>{if(pw&&!document.hidden&&!$('dlg').classList.contains('on'))load(true)},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pw)load(true)});
+}
+</script>
+</body>
+</html>
