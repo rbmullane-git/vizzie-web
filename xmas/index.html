@@ -13,7 +13,7 @@
    PICTURE: the planner grid itself, bands widening as families join
    COLOUR and TYPE: pine green band, white sheet, five family colours; Figtree
    LAYOUT: title band, legend, scrolling grid with sticky slot labels */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1b1f1d,#e9eeeb);--mute:light-dark(#66706b,#9aa59f);--line:light-dark(#e3e7e5,#2a312d);--alt:light-dark(#f6f8f7,#171c19);--pine:#0f3d2e;--row:74px;--day:176px}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1b1f1d,#e9eeeb);--mute:light-dark(#66706b,#9aa59f);--line:light-dark(#e3e7e5,#2a312d);--alt:light-dark(#f6f8f7,#171c19);--pine:#0f3d2e;--cu:light-dark(#111111,#d6d6d6);--row:74px;--day:192px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -94,6 +94,7 @@ button,input,select{font:inherit}
 .fam input[type=checkbox]{width:22px;height:22px}
 .fam .rg{grid-column:1/-1;display:none;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
 .fam.on .rg{display:flex}
+.fam .cw{flex-basis:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .fam select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;max-width:100%}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 .btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
@@ -150,7 +151,7 @@ button,input,select{font:inherit}
 {
 // After deploying the Apps Script web app, paste its URL here (it ends in /exec).
 const API_URL='https://script.google.com/macros/s/AKfycbySpjoYqiipTKTdDMzdZRyghW6wvK8pL5BjFRrt2Dg7yDocgYPBVuwj2V1rOGHbtMcP/exec';
-const FAM=[{k:'JM',n:'James-Mullane',c:'#2F6DB5',w:2},{k:'KM',n:'Kav-Mullane',c:'#2E8B57',w:2},{k:'UG',n:'Ugwuanyi',c:'#D9822B',w:2},{k:'GM',n:'GM',c:'#6A3D9A',w:1},{k:'DM',n:'DM',c:'#B07BD8',w:1}];
+const FAM=[{k:'JM',n:'James-Mullane',c:'#2F6DB5',w:2},{k:'KM',n:'Kav-Mullane',c:'#2E8B57',w:2},{k:'UG',n:'Ugwuanyi',c:'#D9822B',w:2},{k:'GM',n:'GM',c:'#6A3D9A',w:1},{k:'DM',n:'DM',c:'#B07BD8',w:1},{k:'CU',n:'Custom',c:'var(--cu)',w:1}];
 const DAYS=[['Sat',19,'Dec'],['Sun',20,'Dec'],['Mon',21,'Dec'],['Tue',22,'Dec'],['Wed',23,'Dec'],['Thu',24,'Dec'],['Fri',25,'Dec'],['Sat',26,'Dec'],['Sun',27,'Dec'],['Mon',28,'Dec'],['Tue',29,'Dec'],['Wed',30,'Dec'],['Thu',31,'Dec'],['Fri',1,'Jan'],['Sat',2,'Jan']];
 const SLOTS=[['Morning','7–10:30'],['Day','10:30–2'],['Afternoon','2–5'],['Dinner','5–8'],['Night','8–11']];
 const N=DAYS.length*5,U=FAM.reduce((t,f)=>t+f.w,0),P=100/U;
@@ -193,7 +194,7 @@ function render(){
       for(let o=0;o<U&&off<0;o++){if(rows.every(x=>{if(o+x.w>U)return false;for(let i=0;i<x.w;i++)if(occ[x.r][o+i])return false;return true}))off=o}
       if(off<0)off=0;
       rows.forEach(x=>{for(let i=0;i<x.w;i++)if(off+i<U)occ[x.r][off+i]=true});
-      const out=!!a.out,ttl=esc(a.title);
+      const out=!!a.out,ttl=esc(a.title+(a.members.CU&&a.customWho?' ('+a.customWho+')':''));
       for(const x of rows){
         const abs=d*5+x.r,t=!present(a,abs-1).length||abs%5===0&&false,b=!present(a,abs+1).length;
         const prevSame=x.r>0&&rows.some(y=>y.r===x.r-1),nextSame=rows.some(y=>y.r===x.r+1);
@@ -222,7 +223,7 @@ const gmSync=()=>$('gmBox').classList.toggle('on',document.querySelector('.fam[d
 
 const opts=Array.from({length:N},(_,a)=>`<option value="${a}">${esc(slotName(a))}</option>`).join('');
 $('fams').innerHTML=FAM.map(f=>`<div class="fam" data-k="${f.k}"><label class="nm"><input type="checkbox"><span class="sw" style="background:${f.c}"></span>${f.n}</label><span></span>
-  <div class="rg">from <select class="fr" aria-label="${f.n} from">${opts}</select> to <select class="to" aria-label="${f.n} to">${opts}</select></div></div>`).join('');
+  <div class="rg">from <select class="fr" aria-label="${f.n} from">${opts}</select> to <select class="to" aria-label="${f.n} to">${opts}</select>${f.k==='CU'?'<input type="text" class="cw" id="fCu" placeholder="Who\'s going, e.g. RM, JK, SU" aria-label="Initials of who is going" autocomplete="off">':''}</div></div>`).join('');
 let lastRange=[0,0];
 for(const el of document.querySelectorAll('.fam')){
   const cb=el.querySelector('input'),fr=el.querySelector('.fr'),to=el.querySelector('.to');
@@ -241,6 +242,7 @@ function openDlg(a,abs){
     cb.checked=!!r;el.classList.toggle('on',!!r);
     el.querySelector('.fr').value=r?r[0]:lastRange[0];el.querySelector('.to').value=r?r[1]:lastRange[1];
   }
+  $('fCu').value=a&&a.customWho||'';
   $('fUp').value=a&&a.gmUp||'';$('fDown').value=a&&a.gmDown||'';gmSync();
   const names=new Set(['James-Mullanes','Kav-Mullanes','Ugwuanyis','DM']);acts.forEach(x=>{if(x.gmUp)names.add(x.gmUp);if(x.gmDown)names.add(x.gmDown)});
   $('who').innerHTML=[...names].map(v=>`<option value="${esc(v)}"></option>`).join('');
@@ -268,9 +270,10 @@ $('form').addEventListener('submit',async e=>{
   for(const el of document.querySelectorAll('.fam'))if(el.querySelector('input').checked){const a=+el.querySelector('.fr').value,b=+el.querySelector('.to').value;members[el.dataset.k]=[Math.min(a,b),Math.max(a,b)]}
   if(!title){$('err').textContent='Give the activity a name.';return}
   if(!Object.keys(members).length){$('err').textContent='Tick at least one family.';return}
+  let cw='';if(members.CU){cw=$('fCu').value.trim().slice(0,60);if(!cw){$('err').textContent='Add the initials of who’s going in the custom group.';return}}
   if(members.GM){data_gm={gmUp:$('fUp').value.trim().slice(0,40),gmDown:$('fDown').value.trim().slice(0,40)}}else data_gm={};
   const id=editing?editing.id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  const data={title:title.slice(0,80),out:document.querySelector('input[name=where]:checked').value==='out',members,updated:Date.now(),...data_gm};
+  const data={title:title.slice(0,80),out:document.querySelector('input[name=where]:checked').value==='out',members,updated:Date.now(),...data_gm,...(cw?{customWho:cw}:{})};
   const sb=$('form').querySelector('[type=submit]');sb.disabled=true;sb.textContent='Saving…';
   try{const j=await api({op:'set',id,data});if(j.error)throw new Error(j.error==='password'?'password not accepted':j.error);acts=j.acts||acts;render();closeDlg()}catch(err){$('err').textContent='Couldn’t save: '+(err&&err.message||'try again')}
   finally{sb.disabled=false;sb.textContent='Save'}
