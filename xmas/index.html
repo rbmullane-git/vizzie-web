@@ -188,7 +188,7 @@ function render(){
     for(const {a,s} of sorted){
       if(s[1]<d*5||s[0]>d*5+4)continue;
       const rows=[];
-      for(let r=0;r<5;r++){const p=present(a,d*5+r);if(p.length)rows.push({r,p,w:p.reduce((t,f)=>t+f.w,0)})}
+      for(let r=0;r<5;r++){const p=present(a,d*5+r).sort((x,y)=>(x.k==='GM')-(y.k==='GM'));if(p.length)rows.push({r,p,w:p.reduce((t,f)=>t+f.w,0)})}
       if(!rows.length)continue;
       let off=-1;
       for(let o=0;o<U&&off<0;o++){if(rows.every(x=>{if(o+x.w>U)return false;for(let i=0;i<x.w;i++)if(occ[x.r][o+i])return false;return true}))off=o}
