@@ -16,6 +16,8 @@
   (https://api.vizzie.org/mcp) for finding open data for a place, identifying area
   codes, fetching licence-cleared boundaries and making a map someone can open with
   one link — every answer licensed and linked.
+- [Vizzie in Claude's connector directory](https://claude.ai/directory/connectors/vizzie):
+  add the MCP server to Claude with one click.
 
 ## Reference
 

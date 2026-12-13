@@ -10,9 +10,10 @@ can use Vizzie directly.
 
 ## Add Vizzie to an AI assistant
 
-The MCP server is at `https://api.vizzie.org/mcp` (Streamable HTTP). In Claude, open
-the connector settings, add a custom connector, and give it that URL. Any client that
-supports remote MCP servers can use the same address. Searching and making maps need no
+The MCP server is at `https://api.vizzie.org/mcp` (Streamable HTTP). In Claude, Vizzie
+is in the connector directory: open its listing at
+https://claude.ai/directory/connectors/vizzie and choose **Connect to Claude**. Any
+client that supports remote MCP servers can use the address above. Searching and making maps need no
 sign-in. Saving, editing and publishing a map need a free Vizzie account: the first time
 you ask, the assistant opens Vizzie's sign-in, where you can also sign up.
 
